@@ -1,0 +1,3079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlexWork Hero Section</title>
+  
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Lato -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<style>
+/* Custom CSS to style active/inactive pill buttons smoothly */
+    .tab-pill-btn {
+      background: transparent;
+      color: #0f172a;
+      border-radius: 50rem !important;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 18px;
+      border: none !important;
+      transition: all 0.2s ease-in-out;
+    }
+    .tab-pill-btn.active {
+      background-color: #7b7dfc !important;
+      color: #ffffff !important;
+    }
+    .tab-pill-btn:hover:not(.active) {
+  color: #7b7dfc !important;            /* Hover text color */
+}
+    #serviceTabs .nav-link.active {
+    color: #7b7dfc !important;
+  }
+  #serviceTabs .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #7b7dfc;
+    border-radius: 2px;
+  }
+    :root{
+    /* Brand colors — always these two values, everywhere */
+    --purple:#7b7dfc;
+    --purple-dark:#7b7dfc;
+    --purple-deep:#7b7dfc;
+    --yellow:#ffcd00;
+    --yellow-soft:#fff1b8;
+    --ink:#1c1b3a;
+    --muted:#6b6a8a;
+    --card:#ffffff;
+    --bg:#f6f6ff;
+    --line:#e7e7fb;
+    --shadow: 0 20px 45px -20px rgba(74,63,214,.35);
+    --radius: 20px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Lato', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 24px;}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal.d1{transition-delay:.08s;}
+  .reveal.d2{transition-delay:.16s;}
+  .reveal.d3{transition-delay:.24s;}
+  .reveal.d4{transition-delay:.32s;}
+  .reveal.d5{transition-delay:.4s;}
+  .reveal.d6{transition-delay:.48s;}
+
+  /* shared shimmer sweep, reused by CTA ribbon + footer banner */
+  @keyframes shimmerSweep{
+    0%{left:-160%;}
+    55%,100%{left:160%;}
+  }
+  @keyframes fadeInUp{
+    from{opacity:0;transform:translateY(26px) scale(.98);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--yellow-soft);
+    color:#8a6d00;
+    font-weight:800;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:8px 18px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .eyebrow svg{width:16px;height:16px;flex:none;animation:spin 6s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  h2.section-title{
+    font-size:clamp(28px,4vw,36px);
+    font-weight:900;
+    text-align:center;
+    margin:0 0 14px;
+    letter-spacing:-.01em;
+  }
+  .section-title .accent{color:var(--purple);position:relative;}
+  .section-title .accent svg{position:absolute;left:0;bottom:-10px;width:100%;}
+  p.section-sub{
+    text-align:center;
+    color:var(--muted);
+    max-width:680px;
+    margin:0 auto;
+    font-size:16px;
+    line-height:1.65;
+  }
+  .center{text-align:center;}
+
+  /* SECTION 1 — VISION */
+  .vision{
+    position:relative;
+    padding:100px 0 40px;
+    overflow:hidden;
+    background:#ffffff;
+  }
+  .vision::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image: radial-gradient(var(--line) 1.6px, transparent 1.6px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 45% at 85% 20%, #000 40%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 45% at 85% 20%, #000 40%, transparent 75%);
+    opacity:.9;
+  }
+
+  .vision-head{position:relative;z-index:2;margin-bottom:56px;}
+
+  .vision-grid-wrap{position:relative;}
+
+  .vision-grid{
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+  }
+  .vcard{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:28px 28px 30px;
+    box-shadow: 0 10px 30px -18px rgba(28,27,58,.18);
+    border:1px solid var(--line);
+    position:relative;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .45s ease, background .45s ease;
+  }
+  .vcard:hover{
+    transform:translateY(-10px);
+    box-shadow:var(--shadow);
+    border-color:transparent;
+    background:var(--purple);
+  }
+  .vcard-media{
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+    margin-bottom:22px;
+    aspect-ratio:4/3;
+    background:#f1f1ff;
+    transition:background .45s ease;
+  }
+.vcard:hover .vcard-media{
+    background:#fff;
+}  .vcard-media img{
+    width:100%;height:100%;object-fit:contain;padding:16px;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .vcard:hover .vcard-media img{transform:scale(1.06);}
+  .vcard-badge{
+    position:absolute; top:12px; right:12px;
+    width:42px;height:42px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--purple);
+    color:#fff;
+    box-shadow:0 12px 20px -8px rgba(123,125,252,.55);
+    transition:background .4s ease, color .4s ease, transform .4s ease;
+  }
+  .vcard-badge svg{width:21px;height:21px;}
+  .vcard:hover .vcard-badge{
+    background:var(--yellow);
+    color:#000;
+    transform:rotate(-8deg) scale(1.08);
+  }
+  .vcard h3{font-size:18px;margin:0 0 12px;font-weight:800;transition:color .4s ease;}
+  .vcard:hover h3{color:#fff;}
+  .vcard p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 20px;transition:color .4s ease;}
+  .vcard:hover p{color:rgba(255,255,255,.85);}
+  .vtag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:800;font-size:13.5px;
+    padding:9px 16px;border-radius:999px;
+    background:#f1f1ff;color:var(--purple);
+    transition:background .35s ease, color .35s ease, transform .35s ease;
+  }
+  .vcard:hover .vtag{background:var(--yellow);color:#000;transform:translateX(3px);}
+  .vtag svg{width:15px;height:15px;}
+
+  /* CTA RIBBON — glow lives on the wrapper only, shimmer + solid brand purple live on the card */
+  .cta-banner{
+    position:relative;z-index:2;
+    margin-top:30px;
+    background:var(--purple);
+    border-radius:26px;
+    padding:2px;
+    color:#fff;
+    box-shadow:0 22px 46px -22px rgba(74,63,214,.55);
+    transition:box-shadow .5s ease, transform .45s ease;
+  }
+  .cta-banner:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 55px -6px rgba(255,205,0,.85), 0 0 0 2px rgba(255,205,0,.6);
+  }
+  .cta-inner{
+    position:relative;
+    border-radius:24px;
+    padding:42px 48px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    overflow:hidden;
+    background:var(--purple);
+  }
+  @keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+  .cta-inner::before{
+    content:"";
+    position:absolute;top:0;left:-140%;width:22%;height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,.14), transparent);
+    transform:skewX(-20deg);
+    animation:shimmerSweep 5.5s ease-in-out infinite;
+    pointer-events:none;
+    z-index:0;
+  }
+  .cta-inner::after{
+    content:"";position:absolute;inset:0;
+    background-image: radial-gradient(rgba(255,255,255,.12) 1.5px, transparent 1.5px);
+    background-size:18px 18px;
+    opacity:.5;pointer-events:none;
+  }
+  .cta-glow{
+    position:absolute; inset:-50%;
+    background:radial-gradient(circle at 18% 35%, rgba(255,205,0,.28), transparent 55%);
+    opacity:0; transition:opacity .6s ease;
+    pointer-events:none;
+  }
+  .cta-banner:hover .cta-glow{opacity:1;}
+  .cta-left{display:flex;align-items:center;gap:26px;position:relative;z-index:1;}
+  .cta-illustration{
+    width:190px;height:190px;flex:none;border-radius:24px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.12);
+    transition:background .45s ease, transform .45s ease;
+    overflow:hidden;
+    animation:ctaFloat 3.6s ease-in-out infinite;
+  }
+  .cta-illustration img{width:100%;height:100%;object-fit:contain;padding:6px;}
+  .cta-banner:hover .cta-illustration{background:rgba(255,255,255,.2);transform:translateY(-4px);}
+  @keyframes ctaFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+  @media(max-width:900px){
+    .cta-illustration{margin:0 auto;}
+  }
+  @media(max-width:560px){
+    .cta-illustration{width:150px;height:150px;}
+  }
+  .cta-eyebrow-text{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px;position:relative;z-index:1;}
+  .cta-banner h3{margin:0;font-size:clamp(20px,2.6vw,28px);font-weight:900;line-height:1.4;position:relative;z-index:1;}
+  .cta-banner h3 span{color:var(--yellow);}
+  .cta-btn{
+    position:relative;z-index:1;
+    flex:none;
+    white-space:nowrap;
+    background:var(--yellow);
+    color:#000;
+    font-weight:900;
+    letter-spacing:.03em;
+    font-size:14.5px;
+    padding:17px 32px;
+    border-radius:14px;
+    border:none;
+    display:inline-flex;align-items:center;gap:10px;
+    cursor:pointer;
+    overflow:hidden;
+    box-shadow:0 14px 26px -10px rgba(0,0,0,.35);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 20px 36px -10px rgba(0,0,0,.45), 0 0 26px -4px rgba(255,205,0,.9);}
+  .cta-btn svg{width:16px;height:16px;transition:transform .3s ease;position:relative;z-index:1;}
+  .cta-btn span{position:relative;z-index:1;}
+  .cta-btn:hover svg{transform:translateX(5px);}
+  .cta-btn-shine{
+    position:absolute; top:0; left:-60%; width:45%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.85), transparent);
+    transform:skewX(-20deg);
+    transition:left .75s ease;
+  }
+  .cta-btn:hover .cta-btn-shine{left:130%;}
+  .bubble{position:absolute;color:rgba(255,255,255,.35);}
+  .bubble.b1{width:34px;top:24px;left:20px;animation:floatY 4s ease-in-out infinite;}
+  .bubble.b2{width:24px;bottom:18px;left:64px;animation:floatY 5s ease-in-out infinite 1s;}
+  @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+  @media(max-width:1024px){
+    .vision-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:1024px) and (min-width:641px){
+    .vcard-media{max-width:320px;margin-left:auto;margin-right:auto;}
+    .vcard-media img{padding:26px;}
+  }
+  @media(max-width:900px){
+    .cta-inner{flex-direction:column;text-align:center;}
+    .cta-left{flex-direction:column;}
+  }
+  @media(max-width:640px){
+    .vision-grid{grid-template-columns:1fr;}
+  }
+
+  /* SECTION 2 — FEATURED JOBS */
+  .jobs{
+    padding:50px 0 40px;
+    background:
+      radial-gradient(ellipse 50% 60% at 92% 0%, #eef0ff 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 4% 100%, #fff8de 0%, transparent 60%),
+      #fff;
+  }
+  .jobs-head{margin-bottom:20px;}
+  .carousel-wrap{
+    position:relative;
+    margin-top:40px;
+  }
+  .carousel-track{
+    display:flex;gap:22px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding:8px 4px 24px;
+    scrollbar-width:none;
+  }
+  .carousel-track::-webkit-scrollbar{display:none;}
+
+  /* staggered entrance, triggered once the wrap scrolls into view */
+  .carousel-wrap .job-card,
+  .carousel-wrap .video-card{opacity:0;}
+  .carousel-wrap.in .job-card{animation:fadeInUp .65s cubic-bezier(.2,.7,.2,1) forwards;}
+  .carousel-wrap.in .job-card:nth-child(1){animation-delay:.04s;}
+  .carousel-wrap.in .job-card:nth-child(2){animation-delay:.1s;}
+  .carousel-wrap.in .job-card:nth-child(3){animation-delay:.16s;}
+  .carousel-wrap.in .job-card:nth-child(4){animation-delay:.22s;}
+  .carousel-wrap.in .job-card:nth-child(5){animation-delay:.28s;}
+  .carousel-wrap.in .job-card:nth-child(6){animation-delay:.34s;}
+  .carousel-wrap.in .video-card{animation:fadeInUp .65s cubic-bezier(.2,.7,.2,1) forwards;}
+  .carousel-wrap.in .video-card:nth-child(1){animation-delay:.04s;}
+  .carousel-wrap.in .video-card:nth-child(2){animation-delay:.1s;}
+  .carousel-wrap.in .video-card:nth-child(3){animation-delay:.16s;}
+  .carousel-wrap.in .video-card:nth-child(4){animation-delay:.22s;}
+  .carousel-wrap.in .video-card:nth-child(5){animation-delay:.28s;}
+  .carousel-wrap.in .video-card:nth-child(6){animation-delay:.34s;}
+
+  /* Our Services cards — same pop-up entrance style as the Watch Our Latest Videos / jobs carousels */
+  .services-row.reveal{ opacity:1; transform:none; transition:none; } /* the row itself just acts as the scroll trigger; cards animate individually below */
+  .services-row .fx-service-card{ opacity:0; }
+  .services-row.in .fx-service-card{ animation:fadeInUp .65s cubic-bezier(.2,.7,.2,1) forwards; }
+  .services-row.in .col-12:nth-child(1) .fx-service-card{ animation-delay:.04s; }
+  .services-row.in .col-12:nth-child(2) .fx-service-card{ animation-delay:.1s; }
+  .services-row.in .col-12:nth-child(3) .fx-service-card{ animation-delay:.16s; }
+
+  .job-card{
+    scroll-snap-align:start;
+    flex:0 0 auto;
+    width:272px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:0;
+    position:relative;
+    overflow:hidden;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, border-color .45s ease;
+  }
+  .job-card:hover{
+    transform:translateY(-10px) scale(1.015);
+    box-shadow:0 30px 56px -24px rgba(123,125,252,.55), 0 0 0 1px rgba(123,125,252,.25);
+    border-color:transparent;
+  }
+  .job-card-accent{
+    height:5px;width:100%;
+    background:linear-gradient(90deg, var(--purple), var(--yellow));
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .55s cubic-bezier(.2,.8,.2,1);
+  }
+  .job-card:hover .job-card-accent{transform:scaleX(1);}
+  .job-body{padding:24px 22px 22px;}
+  .job-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;}
+  .job-icon{
+    width:46px;height:46px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    background:#eef0ff;color:var(--purple);
+    position:relative;
+    transition:background .4s ease,color .4s ease,transform .4s ease;
+  }
+  .job-icon::before{
+    content:"";position:absolute;inset:-8px;border-radius:18px;
+    background:radial-gradient(circle, rgba(123,125,252,.35), transparent 70%);
+    opacity:0;transition:opacity .4s ease;
+  }
+  .job-card:hover .job-icon{background:var(--purple);color:#fff;transform:rotate(-8deg) scale(1.08);}
+  .job-card:hover .job-icon::before{opacity:1;}
+  .job-icon svg{width:22px;height:22px;position:relative;z-index:1;}
+  .bookmark{width:18px;height:18px;color:var(--yellow);cursor:pointer;transition:transform .3s ease;}
+  .bookmark:hover{transform:scale(1.25) rotate(-8deg);}
+  .job-card h4{font-size:16.5px;font-weight:800;margin:0 0 4px;line-height:1.35;min-height:44px;}
+  .job-org{font-size:13.5px;color:var(--muted);margin:0 0 12px;}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.05em;
+    background:var(--yellow-soft);color:#8a6d00;
+    padding:5px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#8a6d00;flex:none;}
+  .job-role{font-size:13px;color:var(--ink);line-height:1.5;margin:0 0 16px;min-height:40px; }
+  .job-role b{font-weight:800;}
+  .job-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .job-meta span{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
+    background:#f7f7ff;padding:6px 10px;border-radius:8px;
+    transition:background .35s ease, color .35s ease;
+  }
+  .job-card:hover .job-meta span{background:#eef0ff;}
+  .job-meta svg{width:13px;height:13px;flex:none;color:var(--purple);}
+  .job-more{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;
+    font-weight:800;font-size:14px;color:var(--purple);
+    text-decoration:none;
+    background:#f1f1ff;
+    padding:12px 0;border-radius:12px;
+    transition:background .35s ease,color .35s ease,gap .3s ease;
+  }
+  .job-more svg{width:15px;height:15px;transition:transform .3s ease;}
+  .job-card:hover .job-more{background:var(--purple);color:#fff;gap:11px;}
+  .job-card:hover .job-more svg{transform:translateX(4px);}
+
+  .carousel-nav{
+    position:absolute;top:calc(50% - 22px);
+    width:46px;height:46px;border-radius:50%;
+    background:#fff;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;box-shadow:0 12px 26px -14px rgba(28,27,58,.4);
+    z-index:3;color:var(--purple);
+    transition:background .35s ease,color .35s ease,box-shadow .35s ease;
+    animation:navBobRight 2.4s ease-in-out infinite;
+  }
+  .carousel-nav.prev{animation-name:navBobLeft;}
+  @keyframes navBobRight{0%,100%{transform:translateX(0);}50%{transform:translateX(5px);}}
+  @keyframes navBobLeft{0%,100%{transform:translateX(0);}50%{transform:translateX(-5px);}}
+  .carousel-nav:hover{
+    background:var(--purple);
+    color:#fff;
+    box-shadow:0 16px 34px -10px rgba(123,125,252,.65);
+    animation-play-state:paused;
+  }
+  .carousel-nav.prev{left:-10px;}
+  .carousel-nav.next{right:-10px;}
+  .carousel-nav svg{width:18px;height:18px;}
+
+  .view-all{
+    display:flex;justify-content:center;margin-top:20px;
+  }
+  .view-all a{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--purple);color:#fff;font-weight:800;font-size:15px;
+    padding:15px 34px;border-radius:14px;text-decoration:none;
+    box-shadow:0 16px 30px -12px rgba(123,125,252,.55);
+    transition:transform .3s ease, box-shadow .3s ease, background .3s ease;
+  }
+  .view-all a:hover{transform:translateY(-3px);box-shadow:0 20px 40px -12px rgba(123,125,252,.75), 0 0 30px -6px rgba(255,205,0,.5);}
+  .view-all svg{width:16px;height:16px;transition:transform .3s ease;}
+  .view-all a:hover svg{transform:translateX(5px);}
+
+  @media(max-width:640px){
+    .carousel-nav{display:none;}
+  }
+
+  /* SECTION 3 — VIDEOS (Shorts-style auto-scrolling gallery) */
+  .videos{
+    padding:24px 0 0;
+    background:#fff;
+  }
+.video-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: none; /* continuous auto-scroll, not snap-locked */
+  padding: 10px 4px 20px;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.video-track:active{ cursor:grabbing; }
+.video-track::-webkit-scrollbar {
+  display: none;
+}
+
+.video-card {
+  scroll-snap-align: start;
+  flex: 0 0 300px;             /* fixed-width portrait cards, like the reference */
+  width: 300px;
+  aspect-ratio: 9 / 14;        /* tall Shorts-style portrait card */
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0e0d24;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 16px 34px -18px rgba(28, 27, 58, 0.4);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 26px 50px -18px rgba(123,125,252,.5);
+}
+
+/* Channel header row pinned to the top of the card */
+.video-channel{
+  position:absolute; top:0; left:0; right:0; z-index:3;
+  display:flex; align-items:flex-start; gap:10px;
+  padding:14px 14px 34px;
+  background:linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 55%, transparent 100%);
+}
+.video-channel-avatar{
+  width:34px;height:34px;border-radius:50%;flex:none;
+  background:var(--purple);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  box-shadow:0 4px 10px rgba(0,0,0,.3);
+}
+.video-channel-avatar img{width:100%;height:100%;object-fit:cover;}
+.video-channel-text{min-width:0;}
+.video-channel-title{
+  color:#fff;font-weight:800;font-size:13.5px;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.video-channel-name{color:rgba(255,255,255,.75);font-size:11.5px;font-weight:700;margin-top:2px;}
+
+.video-thumb {
+  position: relative;
+  width:100%; height:100%;
+  overflow: hidden;
+  background: #111;
+}
+.video-thumb img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.78);
+}
+
+/* Red Pulsing Play Button */
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 44px;
+  border-radius: 12px;
+  transform: translate(-50%, -50%);
+  background: #FF0000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform .3s ease;
+  animation:pulseRing 2.2s ease-out infinite;
+}
+.video-card:hover .play-btn{ transform:translate(-50%,-50%) scale(1.08); }
+
+.play-btn i {
+  color: #fff;
+  font-size: 18px;
+}
+
+  .play-btn svg{width:28px;height:28px;color:#fff;margin-left:4px;}
+  @keyframes pulseRing{
+    0%{box-shadow:0 0 0 0 rgba(255,0,0,.45), 0 12px 26px -8px rgba(255,0,0,.55);}
+    70%{box-shadow:0 0 0 16px rgba(255,0,0,0), 0 12px 26px -8px rgba(255,0,0,.55);}
+    100%{box-shadow:0 0 0 0 rgba(255,0,0,0), 0 12px 26px -8px rgba(255,0,0,.55);}
+  }
+
+  /* Bottom action bar: share / watch-later icons + Watch on YouTube pill */
+  .video-bottom{
+    position:absolute; left:0; right:0; bottom:0; z-index:3;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:0 12px 14px;
+  }
+  .video-icon-btn{
+    width:34px;height:34px;border-radius:50%;flex:none;
+    background:rgba(0,0,0,.55); backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+  }
+  .video-icon-btn svg{width:16px;height:16px;}
+  .video-icon-group{display:flex;gap:8px;}
+  .yt-watch-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(0,0,0,.6); backdrop-filter:blur(4px);
+    color:#fff;font-size:12px;font-weight:800;
+    padding:8px 14px;border-radius:999px;white-space:nowrap;
+  }
+  .yt-watch-pill svg{width:15px;height:15px;color:#ff0000;flex:none;}
+
+  .dots{display:flex;justify-content:center;gap:9px;margin:26px 0 60px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:all .3s ease;}
+  .dot.active{width:26px;border-radius:5px;background:var(--purple);}
+
+  @media(max-width:1024px){
+    .video-card{flex:0 0 260px; width:260px;}
+  }
+  @media(max-width:640px){
+    .video-card{flex:0 0 220px; width:220px;}
+    .videos .carousel-nav{display:none;}
+  }
+
+  /* bottom footer banner */
+  .foot-banner{
+    background:#ffffff;
+    padding:0;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .foot-banner-purple{
+    background:linear-gradient(115deg,var(--purple),var(--purple));
+    padding:48px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .foot-top{
+    position:relative;
+    display:flex;align-items:center;justify-content:space-between;gap:28px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:26px;
+    padding:36px 44px;
+    margin-bottom:56px;
+    flex-wrap:wrap;
+    overflow:hidden;
+    transition:border-color .4s ease, background .4s ease, box-shadow .4s ease;
+  }
+  .foot-top::before{
+    content:"";position:absolute;inset:0;
+    background:transparent;
+    pointer-events:none;
+  }
+  .foot-top::after{
+    content:"";position:absolute;top:0;left:-160%;width:55%;height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,205,0,.4), transparent);
+    transform:skewX(-20deg);
+    animation:shimmerSweep 4.2s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .foot-top:hover{
+    background:rgba(255,255,255,.1);
+    border-color:rgba(255,205,0,.5);
+    box-shadow:0 0 70px -8px rgba(255,205,0,.6), 0 0 0 1px rgba(255,205,0,.35);
+  }
+  .foot-top-left{display:flex;align-items:center;gap:22px;position:relative;z-index:1;}
+  .target-icon-wrap{
+    width:150px;height:150px;flex:none;border-radius:22px;
+    background:transparent;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .4s ease, transform .4s ease;
+    overflow:hidden;
+    animation:ctaFloat 3.6s ease-in-out infinite;
+  }
+  .target-icon-wrap img{width:100%;height:100%;object-fit:contain;padding:4px;}
+  .foot-top:hover .target-icon-wrap{background:var(--yellow);transform:translateY(-4px);}
+  .foot-top h3{margin:0;font-size:clamp(19px,2.4vw,25px);font-weight:900;line-height:1.4;position:relative;z-index:1;}
+  .foot-top-btns{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1;}
+  .btn-solid{
+    position:relative;overflow:hidden;
+    background:var(--yellow);color:#000;font-weight:900;font-size:14px;
+    padding:15px 28px;border-radius:12px;border:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .btn-solid:hover{transform:translateY(-3px);box-shadow:0 16px 30px -10px rgba(0,0,0,.45), 0 0 24px -4px rgba(255,205,0,.85);}
+  .btn-solid span{position:relative;z-index:1;}
+  .btn-solid-shine{
+    position:absolute; top:0; left:-60%; width:45%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.85), transparent);
+    transform:skewX(-20deg);
+    transition:left .75s ease;
+  }
+  .btn-solid:hover .btn-solid-shine{left:130%;}
+  .btn-ghost{
+    background:transparent;color:#fff;font-weight:900;font-size:14px;
+    padding:15px 28px;border-radius:12px;border:1.5px solid rgba(255,255,255,.6);cursor:pointer;
+    white-space:nowrap;flex:none;
+    transition:background .3s ease, transform .3s ease, border-color .3s ease;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-3px);border-color:#fff;}
+
+  .foot-cols {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 30px;
+  padding-bottom: 34px;
+  color: #ffffff;
+}
+
+.foot-brand-sub {
+  color: #ffffff;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.foot-logo-img {
+  height: 60px;
+  width: auto;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25));
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+}
+
+.socials a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: background .3s ease, transform .3s ease, color .3s ease;
+}
+
+.socials a:hover {
+  background: var(--yellow);
+  transform: translateY(-3px);
+}
+.socials a:hover,
+.socials a:hover i,
+.socials a:hover svg {
+  color: #fff !important;
+}
+.socials svg {
+  width: 25px;
+  height: 25px;
+}
+
+.foot-cols h5 {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+  color: #ffffff;
+}
+
+.foot-cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  color: #ffffff;
+}
+
+.foot-cols a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color .25s ease, padding-left .25s ease;
+}
+
+.foot-cols a:hover {
+  color: var(--yellow);
+  padding-left: 4px;
+}
+
+.news-p {
+  color: #ffffff;
+  font-size: 14px;
+  margin: 0 0 16px;
+  line-height: 1.6;
+}
+
+.news-form {
+  display: flex;
+  align-items: stretch;
+  border-radius: 10px;
+  overflow: hidden;
+  border: none;
+  background: #ffffff;
+}
+
+.news-form input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #333333; /* Text typed inside input stays dark for contrast against white background */
+  padding: 12px 16px;
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.news-form input::placeholder {
+  color: #888888;
+}
+
+.news-form button {
+  border: none;
+  background: #ffcd00;
+  color: #000000;
+  padding: 0 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.news-form button:hover {
+  opacity: 0.88;
+}
+
+.news-form svg {
+  width: 16px;
+  height: 16px;
+}
+
+.foot-bottom {
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.foot-bottom a {
+  color: #ffffff;
+  text-decoration: none;
+}
+  @media(max-width:900px){
+    .foot-cols{grid-template-columns:1fr 1fr;}
+    .foot-top{flex-direction:column;text-align:center;}
+    .foot-top-left{flex-direction:column;}
+  }
+  @media(max-width:560px){
+    .foot-cols{grid-template-columns:1fr;}
+    .foot-top{padding:28px 22px;}
+    .job-card{width:240px;}
+  }
+
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(10,9,30,.85);
+    display:none;align-items:center;justify-content:center;z-index:999;
+    padding:24px; backdrop-filter:blur(4px);
+  }
+  .modal-overlay.open{display:flex;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+  .modal-box{
+    width:100%;max-width:860px;aspect-ratio:16/9;
+    background:#000;border-radius:16px;overflow:hidden;position:relative;
+    box-shadow:0 40px 80px -20px rgba(0,0,0,.7);
+    transform:scale(.92);animation:pop .35s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes pop{to{transform:scale(1);}}
+  .modal-box iframe{width:100%;height:100%;border:0;}
+  .modal-close{
+    position:absolute;top:-46px;right:0;
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,.15);color:#fff;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .modal-close:hover{background:var(--yellow);color:#000;transform:rotate(90deg);}
+  .modal-close svg{width:18px;height:18px;}
+
+  /* ================= NEW ADDITIONS: animations / hover / button effects for Hero → Who We Are section ================= */
+  @keyframes fxFadeUp{ from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+  @keyframes fxUnderline{ from{transform:scaleX(0);} to{transform:scaleX(1);} }
+
+  .fx-hero-in{ animation:fxFadeUp .8s cubic-bezier(.2,.7,.2,1) both; }
+  .fx-hero-in.fx-d1{animation-delay:.05s;}
+  .fx-hero-in.fx-d2{animation-delay:.18s;}
+  .fx-hero-in.fx-d3{animation-delay:.3s;}
+  .fx-hero-in.fx-d4{animation-delay:.42s;}
+
+  .fx-underline{ display:inline-block; transform-origin:left; animation:fxUnderline .9s .55s cubic-bezier(.2,.8,.2,1) both; }
+
+  .fx-avatar{ transition: transform .3s ease, box-shadow .3s ease; }
+  .fx-avatar:hover{ transform: translateY(-4px) scale(1.15); box-shadow:0 10px 20px -6px rgba(123,125,252,.55); position:relative; z-index:5; }
+.fx-btn-primary {
+  transition: transform .3s ease, box-shadow .3s ease, letter-spacing .3s ease, background-color .3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-btn-primary:hover {
+  background-color: #ffcd00;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -10px rgba(128, 131, 254, .55);
+  letter-spacing: .02em;
+  color: #000;
+}
+
+.fx-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(123,125,252,.6), transparent);
+  transform: skewX(-20deg);
+  transition: left .7s ease;
+  pointer-events: none;
+}
+
+.fx-btn-primary:hover::after {
+  left: 130%;
+}
+
+  .fx-btn-outline{ transition: transform .3s ease, box-shadow .3s ease, background-color .3s ease; }
+  .fx-btn-outline:hover{ transform: translateY(-3px);   box-shadow: 0 14px 28px -10px rgba(255, 205, 0, .55);; background-color:#ffcd00!important;color:#000 !important; }
+.fx-btn-yellow {
+    background-color: #7b7dfc !important;
+    border-color: #7b7dfc !important;
+    color: #fff !important;
+    transition: transform .3s ease, box-shadow .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.fx-btn-yellow:hover {
+    background-color: #7b7dfc !important;
+    border-color: #7b7dfc !important;
+    color: #fff !important;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 26px -10px rgba(123,125,252,.45);
+}
+
+.fx-btn-yellow::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.6),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left .7s ease;
+    pointer-events: none;
+}
+
+.fx-btn-yellow:hover::after {
+    left: 130%;
+}
+
+  .fx-reveal{ opacity:0; transform:translateY(48px); transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); will-change:opacity, transform; }
+  .fx-reveal.fx-in{ opacity:1; transform:translateY(0); }
+  .fx-reveal.fx-r1{transition-delay:.12s;}
+  .fx-reveal.fx-r2{transition-delay:.28s;}
+  .fx-reveal.fx-r3{transition-delay:.44s;}
+
+  /* Slide-in-from-left variant, used for How It Works media */
+  .fx-reveal.fx-reveal-left{ transform:translateX(-140px); transition-duration:1.1s; }
+  .fx-reveal.fx-reveal-left.fx-in{ transform:translateX(0); }
+  @media (max-width: 991.98px){
+    .fx-reveal.fx-reveal-left{ transform:translateY(48px); } /* fall back to up-fade on small screens where the column stacks */
+  }
+/* Step Card */
+.fx-step{
+    transition: transform .35s cubic-bezier(.2,.8,.2,1),
+                box-shadow .35s ease,
+                background-color .35s ease,
+                border-color .35s ease;
+}
+
+.fx-step:hover{
+    transform: translateY(-4px) scale(1.01);
+    box-shadow:0 16px 30px -16px rgba(28,27,58,.25);
+}
+
+/* Yellow */
+.fx-step-yellow:hover{
+    background:#fff8df;
+    border-color:#ffcd00;
+    box-shadow:0 14px 28px -10px rgba(255,205,0,.6);
+}
+
+/* Purple */
+.fx-step-purple:hover{
+    background:#e8e9ff;
+    border-color:#7b7dfc;
+    box-shadow:0 14px 28px -10px rgba(123,125,252,.6);
+}
+
+/* Pink */
+.fx-step-pink:hover{
+    background:#fff3f8;
+    border-color:#e91e63;
+    box-shadow:0 14px 28px -10px rgba(233,30,99,.6);
+}
+
+.fx-number{
+    transition: transform .3s ease;
+}
+
+.fx-step-wrapper:has(.fx-step:hover) .fx-number{
+    transform: scale(1.15) rotate(-8deg);
+}
+
+/* Image Hover */
+.fx-media-hover{
+    overflow:hidden;
+}
+
+.fx-media-hover img{
+    transition: transform .55s cubic-bezier(.2,.8,.2,1);
+}
+
+.fx-media-hover:hover img{
+    transform: scale(1.07);
+}
+
+  .fx-service-card{
+    position: relative;
+    overflow: hidden;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1),
+                box-shadow .4s ease;
+}
+
+.fx-service-card::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #7b7dfc, #ffcd00);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+}
+
+.fx-service-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 26px 48px -22px rgba(123,125,252,.8)!important;
+}
+
+.fx-service-card:hover::after{
+    transform: scaleX(1);
+}
+
+  .fx-purpose-card{ transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, background-color .45s ease, border-color .45s ease; }
+  /* the transition shorthand above would otherwise wipe out the reveal's opacity/transform
+     transition on the same element — restore it here with higher specificity, and make the
+     entrance clearly noticeable: a bigger rise + a slight scale-pop, staggered per card. */
+  .fx-purpose-card.fx-reveal{
+    transform: translateY(90px) scale(.92);
+    transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease, background-color .45s ease, border-color .45s ease;
+  }
+  .fx-purpose-card.fx-reveal.fx-in{ transform: translateY(0) scale(1); }
+  .fx-purpose-card.fx-reveal.fx-r1{ transition-delay:.05s; }
+  .fx-purpose-card.fx-reveal.fx-r2{ transition-delay:.35s; }
+  .fx-purpose-card:hover{ transform: translateY(-6px); box-shadow:0 22px 42px -20px rgba(28,27,58,.2); }
+  .fx-purpose-card.fx-reveal.fx-in:hover{ transform: translateY(-6px); }
+  .fx-icon-circle{ transition: transform .35s ease, background-color .35s ease, color .35s ease; }
+  .fx-purpose-card:hover .fx-icon-circle{ transform: rotate(-10deg) scale(1.1); }
+  .fx-purpose-card h3{ transition: color .4s ease; }
+  .fx-purpose-text{ color:#334155; transition: color .4s ease; }
+  .fx-media-hover{ transition: box-shadow .45s ease; }
+  /* fx-media-hover's transition shorthand above would otherwise wipe out the
+     opacity/transform transition needed for the entrance reveal on the same
+     element — restore it here with higher specificity so both work together. */
+  .fx-media-hover.fx-reveal{ transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
+  .fx-media-hover.fx-reveal.fx-reveal-left{ transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
+
+  /* ---- For Businesses card: purple takeover on hover ---- */
+  .fx-card-business:hover{
+    background-color:#7b7dfc !important;
+    border-color:#7b7dfc !important;
+    box-shadow:0 24px 48px -18px rgba(123,125,252,.6)!important;
+  }
+  .fx-card-business:hover h3{ color:#ffffff !important; }
+  .fx-card-business:hover .fx-purpose-text{ color:rgba(255,255,255,.9) !important; }
+  .fx-card-business:hover .fx-icon-circle{
+    background-color:#ffffff !important;
+    color:#7b7dfc !important;
+  }
+  .fx-card-business:hover .fx-icon-circle i{ color:#7b7dfc !important; }
+  .fx-card-business:hover .fx-media-hover{
+    box-shadow:0 0 0 3px rgba(255,255,255,.85), 0 0 28px 4px rgba(255,255,255,.55);
+  }
+  /* "Register With Us" button: purple/white by default, flips to white/purple when the card is hovered */
+  .fx-card-business .fx-btn-primary{
+    background-color:#7b7dfc !important;
+    color:#ffffff !important;
+  }
+  .fx-card-business:hover .fx-btn-primary{
+    background-color:#ffffff !important;
+    color:#7b7dfc !important;
+    box-shadow:0 10px 22px -8px rgba(0,0,0,.25);
+  }
+  .fx-card-business:hover .fx-btn-primary:hover{
+    background-color:#f0f0ff !important;
+    color:#5a5cf5 !important;
+  }
+
+  /* ---- For Freelancers And Consultants card: yellow takeover on hover ---- */
+  .fx-card-freelancer:hover{
+    background-color:#ffcd00 !important;
+    border-color:#ffcd00 !important;
+    box-shadow:0 24px 48px -18px rgba(255,205,0,.6)!important;
+  }
+  .fx-card-freelancer:hover h3{ color:#000000 !important; }
+  .fx-card-freelancer:hover .fx-purpose-text{ color:#1c1b3a !important; }
+  .fx-card-freelancer:hover .fx-icon-circle{
+    background-color:#ffffff !important;
+    color:#ffcd00 !important;
+  }
+  .fx-card-freelancer:hover .fx-icon-circle i{ color:#ffcd00 !important; }
+  .fx-card-freelancer:hover .fx-media-hover{
+    box-shadow:0 0 0 3px #ffffff, 0 0 28px 4px rgba(255,205,0,.65);
+  }
+
+  #serviceTabs .nav-link{ transition:color .3s ease, transform .3s ease; }
+  #serviceTabs .nav-link:hover{ color:var(--purple) !important; transform:translateY(-2px); }
+/* Smooth transition */
+header a,
+header .btn,
+.dropdown-item {
+    transition: all 0.3s ease;
+}
+.nav-logo-img {
+  height: 48px;
+  width: auto;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25));
+}
+/* Navbar links */
+header nav a:hover {
+    color: #ffffff !important;
+}
+
+/* Login button */
+header .btn.bg-white:hover {
+    background-color: #ffff !important;
+    color: #000000 !important;
+    transform: translateY(-2px);
+}
+
+header .btn.bg-white:hover i {
+    color: #7b7dfc !important;
+}
+
+/* Get Started button */
+#getStartedDropdown:hover {
+    background-color: #ffcd00 !important;
+    color: #000000 !important;
+    transform: translateY(-2px);
+}
+
+/* Dropdown items */
+.dropdown-item:hover {
+    background-color: #7b7dfc !important;
+    color: #ffffff !important;
+}
+
+.dropdown-item:hover i {
+    color: #ffffff !important;
+}
+
+/* Slight animation for all buttons */
+header .btn:hover {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15) !important;
+}
+  /* ============ NEW ADDITION: bottom gradient accent line for Vision cards + Who We Are/Why We Exist cards
+     (same purple → yellow gradient bar as .job-card-accent in the Job Postings section below, but placed
+     at the BOTTOM edge of the card and revealed on hover, instead of the top) ============ */
+  .vcard{ overflow:hidden; }
+  .vcard::after{
+    content:"";
+    position:absolute; left:0; bottom:0; width:100%; height:4px;
+    background:linear-gradient(90deg, var(--purple), var(--yellow));
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .55s cubic-bezier(.2,.8,.2,1);
+    z-index:3; pointer-events:none;
+  }
+  .vcard:hover::after{ transform:scaleX(1); }
+
+  .fx-purpose-card{ position:relative; overflow:hidden; }
+  .fx-purpose-card::after{
+    content:"";
+    position:absolute; left:0; bottom:0; width:100%; height:4px;
+    background:linear-gradient(90deg, var(--purple), var(--yellow));
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .55s cubic-bezier(.2,.8,.2,1);
+    z-index:3; pointer-events:none;
+    border-radius:0 0 22px 22px;
+  }
+  .fx-purpose-card:hover::after{ transform:scaleX(1); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+  /* ===========================
+   HERO RESPONSIVE
+=========================== */
+
+/* Large Tablets */
+@media (max-width: 991.98px) {
+
+  section.position-relative.w-100.d-flex.align-items-center.py-5 {
+    min-height: 500px !important;
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  section.position-relative img {
+    object-position: center right !important;
+    opacity: 0.95;
+  }
+
+  /* Blur layer */
+  section.position-relative > div:nth-child(2){
+    width:65% !important;
+  }
+
+  /* White fade */
+  section.position-relative > div:nth-child(3){
+    width:70% !important;
+  }
+
+  h1{
+    font-size:40px !important;
+  }
+
+  p{
+    font-size:17px !important;
+  }
+
+  .col-lg-6{
+    max-width:100% !important;
+  }
+
+}
+/* Mobile */
+@media (max-width:767.98px){
+
+  section.position-relative.w-100.d-flex.align-items-center.py-5{
+      min-height:auto !important;
+      padding:70px 0 !important;
+      text-align:center;
+  }
+
+  section.position-relative img{
+      object-fit:cover !important;
+      object-position:center !important;
+      opacity:.25;
+  }
+
+  /* Blur layer */
+  section.position-relative > div:nth-child(2){
+      width:100% !important;
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      mask-image:none;
+      -webkit-mask-image:none;
+  }
+
+  /* White gradient */
+  section.position-relative > div:nth-child(3){
+      width:100% !important;
+      background:rgba(255,255,255,.85) !important;
+  }
+
+  .col-lg-6{
+      max-width:100% !important;
+      margin:auto;
+  }
+
+  h1{
+      font-size:34px !important;
+      line-height:1.2 !important;
+  }
+
+  p{
+      font-size:16px !important;
+      line-height:1.7 !important;
+  }
+
+  .d-flex.gap-3.mb-4{
+      flex-direction:column;
+      align-items:center;
+      gap:12px !important;
+  }
+
+  .d-flex.gap-3.mb-4 .btn{
+      width:100%;
+      max-width:320px;
+      justify-content:center;
+  }
+
+  .d-flex.align-items-center.gap-2{
+      justify-content:center;
+      flex-wrap:wrap;
+  }
+
+}
+/* Small Phones */
+@media (max-width:575.98px){
+
+  header .container-fluid{
+      flex-wrap: nowrap !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+  }
+
+  .nav-logo-img{
+      height: 36px !important;
+      margin-bottom: 0 !important;
+  }
+
+  .fx-header-actions{
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+  }
+
+  .fx-header-actions .btn{
+      font-size: 11.5px !important;
+      padding: 7px 10px !important;
+      gap: 4px !important;
+      white-space: nowrap;
+  }
+
+  h1{
+      font-size:28px !important;
+  }
+
+  p{
+      font-size:15px !important;
+  }
+
+  .btn{
+      font-size:13px !important;
+      padding:.85rem 1.25rem !important;
+  }
+
+}
+
+
+/* ===========================================================
+   RESPONSIVE FIX PACK — Hero → How It Works → Our Services →
+   Who We Are / Why We Exist
+   Goals: every image stays fully visible (no cropping out of
+   important content on narrow screens), consistent breathing
+   room between stacked cards/sections at every breakpoint.
+=========================================================== */
+
+/* Purpose-card media (Who We Are / Why We Exist) — shared height
+   that we scale down per breakpoint instead of a hard-coded 220px */
+.fx-purpose-media{
+  height: 220px;
+}
+.fx-purpose-media img{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Generic breathing room: consistent vertical rhythm between
+   stacked sections/cards on all viewports */
+section{
+  overflow: visible;
+}
+.fx-service-card,
+.fx-purpose-card{
+  margin-bottom: 4px;
+}
+
+/* ---------- Large tablets / small desktops (≤1199.98px) ---------- */
+@media (max-width: 1199.98px){
+  .tab-pane .col-12.col-lg-6 > div[style*="height: 440px"],
+  .tab-pane .col-12.col-lg-6 > div[style*="height:440px"]{
+    height: 380px !important;
+  }
+}
+
+/* ---------- Tablets (≤991.98px) ---------- */
+@media (max-width: 991.98px){
+
+  /* Section wrapper card padding + gap so content doesn't feel cramped */
+  section.py-5 > .container > .rounded-5,
+  section .container > .p-4.p-md-4.rounded-5{
+    padding: 1.5rem !important;
+  }
+
+  /* How FlexWork Works: illustration panels */
+  .tab-pane .col-12.col-lg-6 > div[style*="height: 440px"],
+  .tab-pane .col-12.col-lg-6 > div[style*="height:440px"]{
+    height: 320px !important;
+    max-width: 420px !important;
+  }
+  .tab-pane .col-12.col-lg-6.ps-lg-4{
+    padding-left: 0 !important;
+    margin-top: 1.5rem;
+  }
+
+  /* Our Services cards: keep image fully visible, tighten gap */
+  .fx-service-card .position-relative.mb-3.rounded-4[style*="height: 250px"],
+  .fx-service-card .position-relative.mb-3.rounded-4[style*="height:250px"]{
+    height: 220px !important;
+  }
+
+  /* Who We Are cards: stack image above text with clear gap,
+     scale image height down so full illustration is visible */
+  .fx-purpose-card{
+    margin-bottom: 8px;
+  }
+  .fx-purpose-media{
+    height: 240px;
+    max-width: 340px;
+    margin: 0 auto 16px;
+  }
+  .fx-purpose-card .row.g-3,
+  .fx-purpose-card .row.g-2{
+    row-gap: 12px;
+  }
+}
+
+/* ---------- Mobile (≤767.98px) ---------- */
+@media (max-width: 767.98px){
+
+  /* Consistent spacing between major sections */
+  section.py-5{
+    padding-top: 2.5rem !important;
+    padding-bottom: 2.5rem !important;
+  }
+  section .container > .rounded-5{
+    padding: 1.25rem !important;
+  }
+
+  h2{
+    font-size: 26px !important;
+  }
+
+  /* Yellow "How FlexWork Works" header + pill nav */
+  .d-flex.flex-column.flex-md-row.justify-content-between{
+    text-align: center;
+  }
+  #howWorksTabs, #serviceTabs{
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  /* How FlexWork Works illustration panels: fully visible, no crop */
+  .tab-pane .col-12.col-lg-6 > div[style*="height: 440px"],
+  .tab-pane .col-12.col-lg-6 > div[style*="height:440px"]{
+    height: 260px !important;
+    max-width: 100% !important;
+  }
+  .tab-pane .col-12.col-lg-6 > div[style*="height: 440px"] img,
+  .tab-pane .col-12.col-lg-6 > div[style*="height:440px"] img{
+    object-fit: contain !important;
+  }
+
+  /* Our Services: image cards stack with clear gap, image fully shown */
+  .row.g-4 > [class*="col-12"]{
+    margin-bottom: 4px;
+  }
+  .fx-service-card{
+    margin-bottom: 12px;
+  }
+  .fx-service-card .position-relative.mb-3.rounded-4[style*="height: 250px"],
+  .fx-service-card .position-relative.mb-3.rounded-4[style*="height:250px"]{
+    height: 210px !important;
+  }
+
+  /* Who We Are / Why We Exist */
+  .fx-purpose-card{
+    padding: 1.25rem !important;
+    margin-bottom: 16px;
+  }
+  .fx-purpose-media{
+    max-width: 100%;
+    margin: 0 0 14px;
+  }
+  .fx-purpose-card h3{
+    font-size: 20px !important;
+  }
+  .row.g-3 > .col-12.col-lg-6{
+    margin-bottom: 4px;
+  }
+}
+
+/* ---------- Small phones (≤575.98px) ---------- */
+@media (max-width: 575.98px){
+
+  section .container > .rounded-5{
+    padding: 1rem !important;
+  }
+
+  .tab-pane .col-12.col-lg-6 > div[style*="height: 440px"],
+  .tab-pane .col-12.col-lg-6 > div[style*="height:440px"]{
+    height: 210px !important;
+  }
+
+  .fx-service-card .position-relative.mb-3.rounded-4[style*="height: 250px"],
+  .fx-service-card .position-relative.mb-3.rounded-4[style*="height:250px"]{
+    height: 190px !important;
+  }
+
+
+  .fx-purpose-card .d-flex.align-items-center.gap-3.mb-3{
+    flex-wrap: wrap;
+  }
+  .fx-purpose-card h3{
+    font-size: 18px !important;
+  }
+}
+/* =========================================
+   CTA CARD — CLEAN YELLOW HOVER GLOW
+   ========================================= */
+
+/* Keep the card completely unchanged */
+.cta-inner {
+  position: relative;
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Remove the existing glow/overlay causing the whitish shade */
+.cta-glow {
+  display: none !important;
+}
+
+/* Yellow glow behind the card */
+.cta-inner::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  background: #ffcd00;
+  border-radius: inherit;
+  filter: blur(30px);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* ONLY the glow appears on hover */
+.cta-inner:hover::after {
+  opacity: 0.32;
+}
+
+/* Absolutely nothing inside the card changes */
+.cta-inner:hover {
+  background: inherit !important;
+  transform: none !important;
+  box-shadow: inherit !important;
+  filter: none !important;
+}
+
+/* Prevent the left side/image area from getting a white hover overlay */
+.cta-left,
+.cta-illustration,
+.cta-illustration img {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.cta-left:hover,
+.cta-illustration:hover,
+.cta-illustration img:hover {
+  background: transparent !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Bookmark default (empty yellow outline) */
+.bookmark {
+  width: 18px;
+  height: 18px;
+  color: #ffcd00; /*[cite: 1] */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  cursor: pointer;
+  transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+.bookmark:hover {
+  transform: scale(1.25) rotate(-8deg);
+}
+
+/* Bookmark active state (filled yellow) */
+.bookmark.active {
+  fill: #ffcd00; /*[cite: 1] */
+}
+
+/* Yellow Paper Confetti Animation */
+.yellow-paper {
+  position: fixed;
+  width: 8px;
+  height: 14px;
+  background-color: #ffcd00; /*[cite: 1] */
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 9999;
+  animation: fallAndRotate 1.2s ease-out forwards;
+}
+
+@keyframes fallAndRotate {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--vx), var(--vy)) rotate(var(--rot)) scale(0.5);
+  }
+}
+    </style>
+<body style="font-family: 'Lato', sans-serif; background-color: #ffffff; color: #0f172a; overflow-x: hidden;">
+
+ <!-- NAVBAR -->
+<header class="py-3 position-sticky top-0 shadow-sm" style="background-color: #7b7dfc; z-index: 1030;">
+  <div class="container-fluid px-md-5 d-flex justify-content-between align-items-center">
+
+    <a href="#" class="text-decoration-none d-flex flex-column">
+      <img class="nav-logo-img" src="flexwork_logo.webp" alt="FlexWork logo">
+    </a>
+
+    <nav class="d-none d-lg-flex align-items-center gap-4">
+      <a href="#" class="text-decoration-none fw-bold text-dark" style="font-size: 15px;">Our Services</a>
+      <a href="#" class="text-decoration-none fw-bold text-dark" style="font-size: 15px;">Who We Are</a>
+      <a href="#" class="text-decoration-none fw-bold text-dark" style="font-size: 15px;">How We Work</a>
+      <a href="#" class="text-decoration-none fw-bold text-dark" style="font-size: 15px;">Job Postings</a>
+    </nav>
+
+   <div class="d-flex align-items-center gap-2">
+  
+  <a href="#" class="btn bg-white border-0 fw-bold d-inline-flex align-items-center gap-2 px-3 py-2 shadow-sm" 
+     style="font-size: 13.5px; color: #000000; border-radius: 8px;">
+    Login <i class="fa-solid fa-circle-arrow-right" style="font-size: 13px; color: #000000;"></i>
+  </a>
+
+  <div class="dropdown">
+    <button class="btn border-0 fw-bold d-inline-flex align-items-center gap-2 px-3 py-2 shadow-sm dropdown-toggle" 
+            type="button" 
+            id="getStartedDropdown" 
+            data-bs-toggle="dropdown" 
+            aria-expanded="false" 
+            style="font-size: 13.5px; background-color: #ffcd00; color: #000000; border-radius: 8px;">
+      Get Started
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg p-2 rounded-3 mt-2" 
+        aria-labelledby="getStartedDropdown" 
+        style="background-color: #f3f0f7; min-width: 210px;">
+      
+      <li>
+        <a class="dropdown-item fw-bold d-flex align-items-center gap-2 py-2 px-3 rounded-2" 
+           href="#" 
+           style="font-size: 13.5px; color: #1e293b;">
+          <i class="fa-solid fa-user" style="font-size: 13px;"></i> Register as Candidate
+        </a>
+      </li>
+      
+      <li>
+        <a class="dropdown-item fw-bold d-flex align-items-center gap-2 py-2 px-3 rounded-2" 
+           href="#" 
+           style="font-size: 13.5px; color: #1e293b;">
+          <i class="fa-solid fa-user" style="font-size: 13px;"></i> Register as Employer
+        </a>
+      </li>
+
+    </ul>
+  </div>
+
+</div>
+
+  </div>
+</header>
+ <!-- HERO SECTION -->
+<section class="position-relative w-100 d-flex align-items-center py-5 overflow-hidden" style="min-height: 560px;">
+  <img src="hero_image.webp" 
+       alt="Hero Background" 
+       class="position-absolute top-0 end-0 h-100 w-100" 
+       style="object-fit:contain; object-position: center right; z-index: 0;">
+<div class="position-absolute top-0 start-0 h-100" 
+     style="width: 45%; 
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px); 
+            mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0) 100%); 
+            -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0) 100%); 
+            z-index: 1; 
+            pointer-events: none;">
+</div>
+<div class="position-absolute top-0 start-0 h-100" 
+     style="width: 50%; 
+            background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0.95) 40%, rgba(255, 255, 255, 0.5) 70%, rgba(255, 255, 255, 0) 100%); 
+            z-index: 1; 
+            pointer-events: none;">
+</div>
+  <div class="container position-relative" style="z-index: 2;">
+    <div class="row align-items-center">
+
+        <div class="col-12 col-lg-6 position-relative" style="z-index: 2; max-width: 520px;">
+          
+          <h1 class="text-dark mb-3 fx-hero-in fx-d1" style="font-size: 46px; font-weight: 900; line-height: 1.15; letter-spacing: -0.5px;">
+            Find Work & Hire Talent All in 
+            <span class="position-relative d-inline-block" style="color: #7b7dfc;">
+              One Platform
+              <span class="position-absolute start-0 bottom-0 w-100 fx-underline" style="height: 4px; background-color: #ffcd00; border-radius: 2px; bottom: -4px;"></span>
+            </span>
+          </h1>
+
+          <p class="mb-4 fx-hero-in fx-d2" style="font-size: 18px; color: #64748b; line-height: 1.6; font-weight: 400;">
+            FlexWork – The World's Trusted Remote Talent Marketplace, helping you connect with global talent and remote jobs that fit your needs flexible, fast, and hassle-free.
+          </p>
+
+          <div class="d-flex gap-3 mb-4 fx-hero-in fx-d3">
+            <a href="#" class="btn border-0 fw-bold d-inline-flex align-items-center gap-2 px-4 py-3 fx-btn-yellow" style="background-color: #ffcd00; color: #000000; border-radius: 8px; font-size: 14px;">
+              Apply For Job &rarr;
+            </a>
+            <a href="#" class="btn bg-white fw-bold d-inline-flex align-items-center gap-2 px-4 py-3 fx-btn-outline" style="color: #7b7dfc; border: 1px solid #dbe0fe; border-radius: 8px; font-size: 14px;">
+              Post A Job &rarr;
+            </a>
+          </div>
+          <div class="d-flex align-items-center gap-2 fx-hero-in fx-d4" style="font-size: 13px; color: #0f172a;">
+            <div class="d-flex">
+              <img src="https://i.pravatar.cc/100?img=5" alt="User" class="rounded-circle border border-2 border-white fx-avatar" style="width: 26px; height: 26px; object-fit: cover;">
+              <img src="https://i.pravatar.cc/100?img=12" alt="User" class="rounded-circle border border-2 border-white fx-avatar" style="width: 26px; height: 26px; object-fit: cover; margin-left: -8px;">
+              <img src="https://i.pravatar.cc/100?img=9" alt="User" class="rounded-circle border border-2 border-white fx-avatar" style="width: 26px; height: 26px; object-fit: cover; margin-left: -8px;">
+            </div>
+            <span>Over <strong style="font-weight: 700;">300,000+</strong> freelancers trusted by clients worldwide.</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+  <!-- HOW FLEXWORK WORKS SECTION -->
+  <section class="py-5">
+    <div class="container">
+      <div class="p-4 p-md-5 rounded-5 border bg-white shadow-sm" style="border-color: #f1f5f9 !important;">
+        
+        <!-- Yellow Header Banner with Interactive Nav Pills -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 p-3 px-md-4 mb-5 rounded-4 fx-reveal" 
+             style="background-color: #ffcd00;">
+          <h2 class="m-0 text-dark fw-bold" style="font-size: 24px; font-weight: 900; letter-spacing: -0.5px;">
+            How FlexWork Works
+          </h2>
+          <ul class="nav nav-pills bg-white p-1 rounded-pill shadow-sm" id="howWorksTabs" role="tablist" style="gap: 4px;">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link tab-pill-btn active" id="remote-jobs-tab" data-bs-toggle="pill" data-bs-target="#remote-jobs" type="button" role="tab">
+                Find Remote Jobs
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link tab-pill-btn" id="project-talent-tab" data-bs-toggle="pill" data-bs-target="#project-talent" type="button" role="tab">
+                Find Project Talent
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link tab-pill-btn" id="grow-skills-tab" data-bs-toggle="pill" data-bs-target="#grow-skills" type="button" role="tab">
+                Grow Your Skills
+              </button>
+            </li>
+          </ul>
+        </div>
+
+<div class="tab-content" id="howWorksTabContent">
+<!-- Tab Pane 1: Find Remote Jobs -->
+  <div class="tab-pane fade show active" id="remote-jobs" role="tabpanel">
+    <div class="row align-items-center g-4 g-lg-5" style="min-height: 500px;">
+
+      <div class="col-12 col-lg-6 text-center">
+        <div class="rounded-4 overflow-hidden shadow-sm mx-auto fx-media-hover fx-reveal fx-reveal-left" style="max-width: 480px; height: 440px; background-color: #f8fafc;">
+          <img src="remote_job.webp" 
+               alt="Find Remote Jobs View" 
+               class="w-100 h-100" 
+               style="object-fit: cover; object-position: center;">
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6 ps-lg-4 d-flex flex-column justify-content-between" style="min-height: 440px;">
+        <div>
+          <h2 class="fw-bold text-dark mb-2 fx-reveal" style="font-size: 36px; font-weight: 900; letter-spacing: -0.5px;">
+            Find Remote Jobs
+          </h2>
+          <p class="mb-3 fx-reveal fx-r1" style="font-size: 16px; color: #64748b; line-height: 1.5; min-height: 42px;">
+            Start freelancing in 3 easy steps and build your remote career from anywhere with verified projects and global clients.
+          </p>
+
+          <div class="position-relative d-flex flex-column gap-3 my-3">
+                    <div class="position-absolute top-0 bottom-0"
+     style="
+        left: 20px;
+        width: 2px;
+        border-left: 2px dashed #cbd5e1;
+        transform: translateX(-50%);
+        top: 20px;
+        bottom: 20px;
+        z-index: 0;
+     ">
+</div>
+
+            <div class="fx-step-wrapper fx-reveal fx-r1 d-flex align-items-center gap-3 position-relative" style="z-index: 1;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-dark shadow-sm fx-number" style="width: 40px; height: 40px; background-color: #ffcd00; font-size: 14px; flex-shrink: 0;">1</div>
+              <div class="p-3 rounded-4 d-flex align-items-center gap-3 w-100 fx-step fx-step-yellow" style="background-color: #fffdf5; border: 1px solid #fef3c7; min-height: 76px;">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #fef3c7; color: #ffcd00; flex-shrink: 0;">
+                  <i class="fa-regular fa-user" style="font-size: 16px;"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark m-0 mb-1" style="font-size: 16px;">Create Your Profile</h5>
+                  <p class="m-0 text-muted" style="font-size: 14px; line-height: 1.3;">Sign up and tell us about your skills and availability.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fx-step-wrapper fx-reveal fx-r2 d-flex align-items-center gap-3 position-relative" style="z-index: 1;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm fx-number" style="width: 40px; height: 40px; background-color: #7b7dfc; font-size: 14px; flex-shrink: 0;">2</div>
+              <div class="p-3 rounded-4 d-flex align-items-center gap-3 w-100 fx-step fx-step-purple" style="background-color: #f5f3ff; border: 1px solid #ede9fe; min-height: 76px;">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #ede9fe; color: #7b7dfc; flex-shrink: 0;">
+                  <i class="fa-solid fa-briefcase" style="font-size: 16px;"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark m-0 mb-1" style="font-size: 16px;">Get Matched with Projects</h5>
+                  <p class="m-0 text-muted" style="font-size: 14px; line-height: 1.3;">Our AI + Agent model connects you to high-paying gigs.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fx-step-wrapper fx-reveal fx-r3 d-flex align-items-center gap-3 position-relative" style="z-index: 1;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm fx-number" style="width: 40px; height: 40px; background-color: #e91e63; font-size: 14px; flex-shrink: 0;">3</div>
+              <div class="p-3 rounded-4 d-flex align-items-center gap-3 w-100 fx-step fx-step-pink" style="background-color: #fdf2f8; border: 1px solid #fbcfe8; min-height: 76px;">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #fbcfe8; color: #e91e63; flex-shrink: 0;">
+                  <i class="fa-solid fa-wallet" style="font-size: 16px;"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark m-0 mb-1" style="font-size: 16px;">Work Your Way</h5>
+                  <p class="m-0 text-muted" style="font-size: 14px; line-height: 1.3;">Accept projects, work remotely, and get paid directly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <a href="#" class="btn border-0 fw-bold d-inline-flex align-items-center gap-2 px-4 py-2 text-white fx-btn-primary" style="background-color: #7b7dfc; border-radius: 8px; font-size: 14px;">
+            Explore Jobs &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<!-- Tab Pane 2: Find Project Talent -->
+  <div class="tab-pane fade" id="project-talent" role="tabpanel">
+    <div class="row align-items-center g-4 g-lg-5" style="min-height: 500px;">
+
+      <div class="col-12 col-lg-6 text-center">
+        <div class="rounded-4 overflow-hidden shadow-sm mx-auto fx-media-hover fx-reveal fx-reveal-left" style="max-width: 480px; height: 440px; background-color: #f8fafc;">
+          <img src="find_project_talent.webp" 
+               alt="Find Project Talent View" 
+               class="w-100 h-100" 
+               style="object-fit: contain; object-position: center;">
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6 ps-lg-4 d-flex flex-column justify-content-between" style="min-height: 440px;">
+        <div>
+          <h2 class="fw-bold text-dark mb-2 fx-reveal" style="font-size: 36px; font-weight: 900; letter-spacing: -0.5px;">
+            Find Project Talent
+          </h2>
+          <p class="mb-3 fx-reveal fx-r1" style="font-size: 16px; color: #64748b; line-height: 1.5; min-height: 42px;">
+            Scale your team with vetted professionals matched to your project requirements and timelines.
+          </p>
+
+          <div class="position-relative d-flex flex-column gap-3 my-3">
+                    <div class="position-absolute top-0 bottom-0"
+     style="
+        left: 20px;
+        width: 2px;
+        border-left: 2px dashed #cbd5e1;
+        transform: translateX(-50%);
+        top: 20px;
+        bottom: 20px;
+        z-index: 0;
+     ">
+</div>
+
+            <div class="fx-step-wrapper fx-reveal fx-r1 d-flex align-items-center gap-3 position-relative" style="z-index: 1;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-dark shadow-sm fx-number" style="width: 40px; height: 40px; background-color: #ffcd00; font-size: 14px; flex-shrink: 0;">1</div>
+              <div class="p-3 rounded-4 d-flex align-items-center gap-3 w-100 fx-step fx-step-yellow" style="background-color: #fffdf5; border: 1px solid #fef3c7; min-height: 76px;">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #fef3c7; color: #ffcd00; flex-shrink: 0;">
+                  <i class="fa-regular fa-file-lines" style="font-size: 16px;"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark m-0 mb-1" style="font-size: 16px;">Post Your Needs</h5>
+                  <p class="m-0 text-muted" style="font-size: 14px; line-height: 1.3;">Describe your project scope, skills and budget.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fx-step-wrapper fx-reveal fx-r2 d-flex align-items-center gap-3 position-relative" style="z-index: 1;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm fx-number" style="width: 40px; height: 40px; background-color: #7b7dfc; font-size: 14px; flex-shrink: 0;">2</div>
+              <div class="p-3 rounded-4 d-flex align-items-center gap-3 w-100 fx-step fx-step-purple" style="background-color: #f5f3ff; border: 1px solid #ede9fe; min-height: 76px;">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #ede9fe; color: #7b7dfc; flex-shrink: 0;">
+                  <i class="fa-solid fa-user-group" style="font-size: 16px;"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark m-0 mb-1" style="font-size: 16px;">Review Matches</h5>
+                  <p class="m-0 text-muted" style="font-size: 14px; line-height: 1.3;">Evaluate curated candidates with portfolios and ratings.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fx-step-wrapper fx-reveal fx-r3 d-flex align-items-center gap-3 position-relative" style="z-index: 1;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm fx-number" style="width: 40px; height: 40px; background-color: #e91e63; font-size: 14px; flex-shrink: 0;">3</div>
+              <div class="p-3 rounded-4 d-flex align-items-center gap-3 w-100 fx-step fx-step-pink" style="background-color: #fdf2f8; border: 1px solid #fbcfe8; min-height: 76px;">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #fbcfe8; color: #e91e63; flex-shrink: 0;">
+                  <i class="fa-solid fa-rocket" style="font-size: 16px;"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark m-0 mb-1" style="font-size: 16px;">Start Quickly</h5>
+                  <p class="m-0 text-muted" style="font-size: 14px; line-height: 1.3;">Kick off with contracts, milestones, and payments in one place.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <a href="#" class="btn border-0 fw-bold d-inline-flex align-items-center gap-2 px-4 py-2 text-white fx-btn-primary" style="background-color: #7b7dfc; border-radius: 8px; font-size: 14px;">
+            Explore &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<!-- Tab Pane 3: Grow Your Skills -->
+  <div class="tab-pane fade" id="grow-skills" role="tabpanel">
+    <div class="row align-items-center g-4 g-lg-5" style="min-height: 500px;">
+
+      <div class="col-12 col-lg-6 text-center">
+        <div class="rounded-4 overflow-hidden shadow-sm mx-auto fx-media-hover fx-reveal fx-reveal-left" style="max-width: 480px; height: 440px; background-color: #f8fafc;">
+          <img src="grow_your_skills.webp" 
+               alt="Grow Your Skills View" 
+               class="w-100 h-100" 
+               style="object-fit: cover; object-position: center;">
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-6 ps-lg-4 d-flex flex-column justify-content-between" style="min-height: 440px;">
+        <div>
+          <h2 class="fw-bold text-dark mb-2 fx-reveal" style="font-size: 36px; font-weight: 900; letter-spacing: -0.5px;">
+            Grow Your Skills
+          </h2>
+          <p class="mb-3 fx-reveal fx-r1" style="font-size: 16px; color: #64748b; line-height: 1.5; min-height: 42px;">
+            Advance your career with guided learning, hands-on projects, and expert feedback.
+          </p>
+
+          <div class="position-relative d-flex flex-column gap-3 my-3">
+           <div class="position-absolute top-0 bottom-0"
+     style="
+        left: 20px;
+        width: 2px;
+        border-left: 2px dashed #cbd5e1;
+        transform: translateX(-50%);
+        top: 20px;
+        bottom: 20px;
+        z-index: 0;
+     ">
+</div>
+
+            <div class="fx-step-wrapper fx-reveal fx-r1 d-flex align-items-center gap-3 position-relative" style="z-index: 1;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-dark shadow-sm fx-number" style="width: 40px; height: 40px; background-color: #ffcd00; font-size: 14px; flex-shrink: 0;">1</div>
+              <div class="p-3 rounded-4 d-flex align-items-center gap-3 w-100 fx-step fx-step-yellow" style="background-color: #fffdf5; border: 1px solid #fef3c7; min-height: 76px;">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #fef3c7; color: #ffcd00; flex-shrink: 0;">
+                  <i class="fa-solid fa-graduation-cap" style="font-size: 16px;"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark m-0 mb-1" style="font-size: 16px;">Choose Your Learning Path</h5>
+                  <p class="m-0 text-muted" style="font-size: 14px; line-height: 1.3;">Pick from flexible courses or guided mentorships to build practical skills.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fx-step-wrapper fx-reveal fx-r2 d-flex align-items-center gap-3 position-relative" style="z-index: 1;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm fx-number" style="width: 40px; height: 40px; background-color: #7b7dfc; font-size: 14px; flex-shrink: 0;">2</div>
+              <div class="p-3 rounded-4 d-flex align-items-center gap-3 w-100 fx-step fx-step-purple" style="background-color: #f5f3ff; border: 1px solid #ede9fe; min-height: 76px;">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #ede9fe; color: #7b7dfc; flex-shrink: 0;">
+                  <i class="fa-solid fa-laptop-code" style="font-size: 16px;"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark m-0 mb-1" style="font-size: 16px;">Learn from Real Industry Experts</h5>
+                  <p class="m-0 text-muted" style="font-size: 14px; line-height: 1.3;">Gain insights and practical skills from professionals who've done the work.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="fx-step-wrapper fx-reveal fx-r3 d-flex align-items-center gap-3 position-relative" style="z-index: 1;">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm fx-number" style="width: 40px; height: 40px; background-color: #e91e63; font-size: 14px; flex-shrink: 0;">3</div>
+              <div class="p-3 rounded-4 d-flex align-items-center gap-3 w-100 fx-step fx-step-pink" style="background-color: #fdf2f8; border: 1px solid #fbcfe8; min-height: 76px;">
+                <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: #fbcfe8; color: #e91e63; flex-shrink: 0;">
+                  <i class="fa-solid fa-award" style="font-size: 16px;"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark m-0 mb-1" style="font-size: 16px;">Start Your Upskilling Journey</h5>
+                  <p class="m-0 text-muted" style="font-size: 14px; line-height: 1.3;">Earn certificates and boost your profile for your next big opportunity.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <a href="#" class="btn border-0 fw-bold d-inline-flex align-items-center gap-2 px-4 py-2 text-white fx-btn-primary" style="background-color: #7b7dfc; border-radius: 8px; font-size: 14px;">
+            Explore &rarr;
+          </a>
+        </div>
+      </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+<!-- ================= OUR SERVICES SECTION ================= -->
+<section class=" gap-3 p-3 px-md-4 mb-5" style="background-color: #fafbfc;">
+  <div class="container">
+
+    <div class="text-center mb-4 fx-reveal">
+      <h2 class="fw-bold text-dark mb-2" style="font-size: 36px; font-weight: 900; letter-spacing: -0.5px;">
+        Our Services
+      </h2>
+       <p class="mx-auto" style="max-width: 720px; font-size: 16px; color: #64748b; line-height: 1.6;">
+         At <strong style="color: #7b7dfc;">Flex</strong><strong style="color: #ffcd00;">Work</strong><span style="color: #ffcd00;">,</span> You Can Explore Smart, Easy Solutions That Help You Find Work, Hire The Right People, And Grow Your Skills Designed For Today's Flexible Work Life.
+        </p>
+       </div>
+
+    <ul class="nav justify-content-center mb-5 border-0 gap-4" id="serviceTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active fw-bold border-0 bg-transparent px-0 text-muted position-relative fs-6" 
+                id="freelancer-tab" data-bs-toggle="tab" data-bs-target="#freelancer" type="button" role="tab"
+                style="cursor: pointer;">
+          Freelancer
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link fw-bold border-0 bg-transparent px-0 text-muted position-relative fs-6" 
+                id="companies-tab" data-bs-toggle="tab" data-bs-target="#companies" type="button" role="tab"
+                style="cursor: pointer;">
+          Companies
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link fw-bold border-0 bg-transparent px-0 text-muted position-relative fs-6" 
+                id="training-tab" data-bs-toggle="tab" data-bs-target="#training" type="button" role="tab"
+                style="cursor: pointer;">
+          Training Programs
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="serviceTabsContent">
+      
+      <!-- ================= TAB 1: FREELANCER ================= -->
+      <div class="tab-pane fade show active" id="freelancer" role="tabpanel">
+        <div class="row g-4 reveal services-row">
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between fx-service-card" style="background-color: #ffffff;">
+              <div>
+                <div class="position-relative mb-3 rounded-4 overflow-hidden fx-media-hover" style="height: 250px;">
+                  <img src="freelancer1.webp" alt="Expert Interview Panelist" class="w-100 h-100" style="object-fit: cover;">
+                 
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="font-size: 18px;">Become Freelance Consultant</h4>
+                <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.5;">Get matched with premium clients and high-paying freelance gigs tailored to your unique expertise.</p>
+              </div>
+              <a href="#" class="btn border-0 fw-bold w-100 py-3 text-white d-flex align-items-center justify-content-center gap-2 fx-btn-primary" style="background-color: #7b7dfc; border-radius: 10px; font-size: 18px;">
+                Explore Projects
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between fx-service-card" style="background-color: #ffffff;">
+              <div>
+                <div class="position-relative mb-3 rounded-4 overflow-hidden fx-media-hover" style="height: 250px;">
+                  <img src="freelancer2.webp" alt="Expert Interview Panelist" class="w-100 h-100" style="object-fit: cover;">
+                  
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="font-size: 18px;">Expert Interview Panelist</h4>
+                <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.5;">Monetize your insights. Leverage your talent assessment skills to join expert session supporting companies remotely.</p>
+              </div>
+              <a href="#" class="btn border-0 fw-bold w-100 py-3 text-white d-flex align-items-center justify-content-center gap-2 fx-btn-primary" style="background-color: #7b7dfc; border-radius: 10px; font-size: 18px;">
+                Apply as a Panelist
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between fx-service-card" style="background-color: #ffffff;">
+              <div>
+                <div class="position-relative mb-3 rounded-4 overflow-hidden fx-media-hover" style="height: 250px;">
+                  <img src="freelancer3.webp" alt="FlexWork Certified Trainer" class="w-100 h-100" style="object-fit: cover;">
+                 
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="font-size: 18px;">Enroll as a FlexWork Certified Online Trainer</h4>
+                <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.5;">Share your expertise as a certified online trainer and reach a global audience.</p>
+              </div>
+              <a href="#" class="btn border-0 fw-bold w-100 py-3 text-white d-flex align-items-center justify-content-center gap-2 fx-btn-primary" style="background-color: #7b7dfc; border-radius: 10px; font-size: 18px;">
+                Start Training Now
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= TAB 2: COMPANIES ================= -->
+      <div class="tab-pane fade" id="companies" role="tabpanel">
+        <div class="row g-4 reveal services-row">
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between fx-service-card" style="background-color: #ffffff;">
+              <div>
+                <div class="position-relative mb-3 rounded-4 overflow-hidden fx-media-hover" style="height: 250px;">
+                  <img src="companies1.webp" alt="Hire Verified Freelancers" class="w-100 h-100" style="object-fit: cover;">
+                  
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="font-size: 18px;">Hire Verified Freelancers & Remote Experts</h4>
+                <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.5;">Quickly find and onboard verified freelancers and remote experts for your hourly, short term, or project-based needs.</p>
+              </div>
+              <a href="#" class="btn border-0 fw-bold w-100 py-3 text-white d-flex align-items-center justify-content-center gap-2 fx-btn-primary" style="background-color: #7b7dfc; border-radius: 10px; font-size: 18px;">
+                Find Your Experts
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between fx-service-card" style="background-color: #ffffff;">
+              <div>
+                <div class="position-relative mb-3 rounded-4 overflow-hidden fx-media-hover" style="height: 250px;">
+                  <img src="companies2.webp" alt="Book Expert Interview Panelists" class="w-100 h-100" style="object-fit: fit;">
+                 
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="font-size: 18px;">Book Expert Interview Panelists</h4>
+                <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.5;">Use industry specialists for faster, high-quality candidate evaluations without burdening your team.</p>
+              </div>
+              <a href="#" class="btn border-0 fw-bold w-100 py-3 text-white d-flex align-items-center justify-content-center gap-2 fx-btn-primary" style="background-color: #7b7dfc; border-radius: 10px; font-size: 18px;">
+                Book a Panelist
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between fx-service-card" style="background-color: #ffffff;">
+              <div>
+                <div class="position-relative mb-3 rounded-4 overflow-hidden fx-media-hover" style="height: 250px;">
+                  <img src="companies3.webp" alt="Remote Business Consultation" class="w-100 h-100" style="object-fit: cover;">
+                 
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="font-size: 18px;">Remote Business Consultation</h4>
+                <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.5;">Get career and business clarity in 60 minutes with Our Top Industry Expert 1-on-1 consultations.</p>
+              </div>
+              <a href="#" class="btn border-0 fw-bold w-100 py-3 text-white d-flex align-items-center justify-content-center gap-2 fx-btn-primary" style="background-color: #7b7dfc; border-radius: 10px; font-size: 18px;">
+                Start Consultation
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ================= TAB 3: TRAINING PROGRAMS ================= -->
+      <div class="tab-pane fade" id="training" role="tabpanel">
+        <div class="row g-4 reveal services-row">
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between fx-service-card" style="background-color: #ffffff;">
+              <div>
+                <div class="position-relative mb-3 rounded-4 overflow-hidden fx-media-hover" style="height: 250px;">
+                  <img src="training1.webp" alt="Student Training Programs" class="w-100 h-100" style="object-fit: fit;">
+                 
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="font-size: 18px;">Student Training Programs</h4>
+                <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.5;">Start your career right. Learn industry-relevant skills and get hands-on projects to build a strong foundation.</p>
+              </div>
+              <a href="#" class="btn border-0 fw-bold w-100 py-3 text-white d-flex align-items-center justify-content-center gap-2 fx-btn-primary" style="background-color: #7b7dfc; border-radius: 10px; font-size: 18px;">
+                Explore Student Courses
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between fx-service-card" style="background-color: #ffffff;">
+              <div>
+                <div class="position-relative mb-3 rounded-4 overflow-hidden fx-media-hover" style="height: 250px;">
+                  <img src="training2.webp" alt="Expert Level Training Programs" class="w-100 h-100" style="object-fit: cover;">
+                 
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="font-size: 18px;">Expert Level Training Programs</h4>
+                <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.5;">Advance your expertise with specialized training designed for industry professionals seeking skill upgrades.</p>
+              </div>
+              <a href="#" class="btn border-0 fw-bold w-100 py-3 text-white d-flex align-items-center justify-content-center gap-2 fx-btn-primary" style="background-color: #7b7dfc; border-radius: 10px; font-size: 18px;">
+                Explore Expert Courses
+              </a>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex">
+            <div class="card border-0 rounded-4 shadow-sm w-100 p-3 d-flex flex-column justify-content-between fx-service-card" style="background-color: #ffffff;">
+              <div>
+                <div class="position-relative mb-3 rounded-4 overflow-hidden fx-media-hover" style="height: 250px;">
+                  <img src="training3.webp" alt="Pro Level Training Programs" class="w-100 h-100" style="object-fit: cover;">
+                  
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="font-size: 18px;">Pro Level Training Programs</h4>
+                <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.5;">Master advanced techniques and tools to become a top-tier professional in your field. Ideal for career growth.</p>
+              </div>
+              <a href="#" class="btn border-0 fw-bold w-100 py-3 text-white d-flex align-items-center justify-content-center gap-2 fx-btn-primary" style="background-color: #7b7dfc; border-radius: 10px; font-size: 18px;">
+                Explore Pro Courses
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- ================= OUR PURPOSE SECTION ================= -->
+<section class="gap-3 p-3 px-md-4 mb-5" style="background-color: #fafbfc;">
+  <div class="container">
+    <div class="p-4 p-md-4 rounded-5 border bg-white shadow-sm" style="border-color: #f1f5f9 !important;">
+
+      <div class="text-center mb-3 fx-reveal">
+        <h2 class="fw-bold text-dark mb-2" style="font-size: 36px; font-weight: 900; letter-spacing: -0.5px;">
+          Who We Are. <span style="color: #7b7dfc; border-bottom: 3px solid #ffcd00; padding-bottom: 2px;">Why We Exist.</span>
+        </h2>
+        <p class="mx-auto text-muted" style="max-width: 620px; font-size: 16px; line-height: 1.5;">
+          FlexWork is a fast-growing remote talent marketplace that connects businesses, professionals, learners, and experts from anywhere in the world.
+        </p>
+      </div>
+<div class="row g-3">
+<!-- Purpose Card 1: For Businesses -->
+  <div class="col-12 col-lg-6 d-flex">
+    <div class="p-4 rounded-5 border w-100 d-flex flex-column justify-content-start shadow-sm fx-purpose-card fx-card-business fx-reveal fx-r1" 
+         style="background-color: #f6f7fe; border-color: #eef2ff !important;">
+      
+      <div>
+        <div class="d-flex align-items-center gap-3 mb-3" style="min-height: 48px;">
+          <div class="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0 fx-icon-circle" 
+               style="width: 38px; height: 42px; background-color: #7b7dfc; font-size: 20px;">
+            <i class="fa-solid fa-city"></i>
+          </div>
+          <h3 class="fw-bold m-0" style="color: #7b7dfc; font-size: 24px; letter-spacing: -0.3px; line-height: 1.2;">
+            For Businesses
+          </h3>
+        </div>
+
+        <div class="row align-items-center g-3">
+          <div class="col-12 col-md-7 order-2 order-md-2">
+            <p class="mb-2 fx-purpose-text" style="font-size: 14px; line-height: 1.5;">
+              FlexWork is a fast-growing remote talent marketplace that simplifies how your business accesses top-tier global expertise for short-term, project-based, or hourly roles.
+            </p>
+            <p class="mb-2 fx-purpose-text" style="font-size: 14px; line-height: 1.5;">
+              With FlexWork, you can access a global pool of over 1 million professionals from our application database, across diverse geographies and roles, at a reasonable cost with zero registration fees.
+            </p>
+            <p class="mb-0 fx-purpose-text" style="font-size: 14px; line-height: 1.5;">
+              Our system instantly tags the most suitable candidates, and a dedicated FlexWork Agent handles the rest, ensuring a smooth hiring experience.
+            </p>
+          </div>
+
+          <div class="col-12 col-md-5 text-center order-1 order-md-1">
+            <div class="rounded-4 overflow-hidden shadow-sm fx-media-hover fx-purpose-media">
+              <img src="businesses.webp" 
+                   alt="For Businesses" 
+                   class="img-fluid w-100 h-100" 
+                   style="object-fit: cover;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-1">
+        <a href="#" class="btn border-0 fw-bold px-4 py-2.5 text-white d-inline-flex align-items-center gap-2 fx-btn-primary" 
+           style="background-color: #7b7dfc; border-radius: 10px; font-size: 14px;">
+          Register With Us &rarr;
+        </a>
+      </div>
+
+    </div>
+  </div>
+<!-- Purpose Card 2: For Freelancers -->
+<div class="col-12 col-lg-6 d-flex">
+  <div class="p-4 rounded-5 border w-100 d-flex flex-column justify-content-start shadow-sm fx-purpose-card fx-card-freelancer fx-reveal fx-r2" 
+       style="background-color: #fffdf5; border-color: #fef9c3 !important;">
+    
+    <div>
+      <div class="d-flex align-items-center gap-3 mb-3" style="min-height: 48px;">
+        <div class="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0 fx-icon-circle" 
+             style="width: 38px; height: 42px; background-color: #ffcd00; font-size: 20px;">
+          <i class="fa-regular fa-user"></i>
+        </div>
+        <h3 class="fw-bold m-0" style="color: #ffcd00; font-size: 24px; letter-spacing: -0.3px; line-height: 1.2;">
+          For Freelancers And Consultants
+        </h3>
+      </div>
+      <div class="row align-items-center g-2">
+        <div class="col-12 col-md-7 pe-2">
+          <p class="mb-2 fx-purpose-text" style="font-size: 14px; line-height: 1.5;">
+            Our platform is dedicated to bridging the gap between skilled professionals and meaningful, remote job opportunities, connecting talent from various geographies and industries.
+          </p>
+          <p class="mb-2 fx-purpose-text" style="font-size: 14px; line-height: 1.5;">
+            We empower individuals from rural regions, fresh graduates, career returners, and freelancers to pursue work on their own terms, earning a livelihood on their own terms.
+          </p>
+          <p class="mb-0 fx-purpose-text" style="font-size: 14px; line-height: 1.5;">
+            We're committed to creating an equitable ecosystem where talent meets opportunity, and work adapts to individual lives.
+          </p>
+        </div>
+         <div class="col-12 col-md-5 text-center order-1 order-md-1">
+          <div class="rounded-4 overflow-hidden shadow-sm fx-media-hover fx-purpose-media">
+            <img src="freelancer_consultant.webp" 
+                 alt="For Freelancers" 
+                 class="img-fluid w-100 h-100" 
+                 style="object-fit:fit;">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 pt-1">
+      <a href="#" class="btn border-0 fw-bold px-4 py-2.5 text-dark d-inline-flex align-items-center gap-2 fx-btn-yellow" 
+         style="background-color: #ffcd00; border-radius: 10px; font-size: 14px;">
+        Explore Jobs &rarr;
+      </a>
+    </div>
+
+  </div>
+</div>
+  </div>
+
+</div>
+  </div>
+
+</div>
+
+</div>
+</section>
+<!-- ================= OUR VISION SECTION ================= -->
+<section class="vision">
+  <div class="wrap">
+    <div class="vision-head center reveal">
+      <h2 class="section-title">Our Vision — <span class="accent">The Future We're Building</span></h2>
+      <p class="section-sub">Our vision is to reshape the global gig workforce by making global talent accessible on demand — bringing businesses proven experts and fueling growth without geographical limits.</p>
+    </div>
+
+    <div class="vision-grid-wrap">
+      <div class="vision-grid">
+        <div class="vcard reveal d1">
+          <div class="vcard-media">
+            <img src="https://res.cloudinary.com/dxcwpasvu/image/upload/v1784693378/ChatGPT_Image_Jul_22__2026__08_30_12_AM-removebg-preview_nrgnji.png" alt="Flexible work for all illustration">
+            <span class="vcard-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5.5 2V6L9 4m0 16l6 2m-6-2V4m6 18l5.5-2V4L15 6m0 16V4m0 0L9 6"/></svg>
+            </span>
+          </div>
+          <h3>Flexible Work for All</h3>
+          <p>We aim to create an inclusive platform that connects skilled professionals with remote, project-based, and flexible work opportunities, making it easier for anyone, anywhere.</p>
+          <span class="vtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> Work Your Way</span>
+        </div>
+
+        <div class="vcard reveal d2">
+          <div class="vcard-media">
+            <img src="https://res.cloudinary.com/dxcwpasvu/image/upload/v1784693605/ChatGPT_Image_Jul_22__2026__08_31_01_AM-removebg-preview_vp5msz.png" alt="Global jobs easy access illustration">
+            <span class="vcard-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.7 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.7-3.8-9S9.5 5.5 12 3z"/></svg>
+            </span>
+          </div>
+          <h3>Global Jobs Easy Access</h3>
+          <p>Our goal is to help anyone, anywhere access meaningful work on their own schedule, through easy connections with global clients and opportunities.</p>
+          <span class="vtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> Opportunities Everywhere</span>
+        </div>
+
+        <div class="vcard reveal d3">
+          <div class="vcard-media">
+            <img src="https://res.cloudinary.com/dxcwpasvu/image/upload/v1784693593/ChatGPT_Image_Jul_22__2026__09_41_29_AM-removebg-preview_nn7fmz.png" alt="Talent without borders illustration">
+            <span class="vcard-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg>
+            </span>
+          </div>
+          <h3>Talent Without Borders</h3>
+          <p>The best talent doesn't need an office; it needs opportunity. FlexWork is building a freedom-first future where gig work, remote roles, and short-term projects are a primary career choice.</p>
+          <span class="vtag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg> One World. One Talent.</span>
+        </div>
+      </div>
+    </div>
+<!-- ================= CTA BANNER ================= -->
+    <div class="cta-banner reveal">
+      <div class="cta-inner">
+        <div class="cta-glow"></div>
+        <svg class="bubble b1" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 012 2v9a2 2 0 01-2 2H9l-5 4v-4H4a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+        <svg class="bubble b2" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 012 2v9a2 2 0 01-2 2H9l-5 4v-4H4a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+        <div class="cta-left">
+          <div class="cta-illustration">
+  <img src="https://res.cloudinary.com/dzyzswtmz/image/upload/v1785570494/ChatGPT_Image_Aug_1__2026__01_13_13_PM-removebg-preview_n1nef3.png"
+       alt="FlexWork agent illustration">
+</div>
+          <div>
+            <span class="cta-eyebrow-text">Need Guidance?</span>
+            <h3>Not Sure Where To Start?<br>Talk To A <span>FlexWork Agent</span> Today!</h3>
+          </div>
+        </div>
+        <button class="cta-btn">
+          <span class="cta-btn-shine"></span>
+          <span>GET IN TOUCH</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= JOBS SECTION ================= -->
+<section class="jobs">
+  <div class="wrap">
+    <div class="jobs-head center reveal">
+      <span class="eyebrow" style="background:#eef0ff;color:var(--purple);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M5 12l4-4M5 12l4 4"/></svg>
+        Explore Opportunities
+      </span>
+      <h2 class="section-title">Featured <span class="accent">Job Postings</span></h2>
+    </div>
+
+    <div class="carousel-wrap reveal">
+      <div class="carousel-nav prev" id="jobsPrev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+      </div>
+      <div class="carousel-nav next" id="jobsNext">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+
+      <div class="carousel-track" id="jobsTrack">
+        <div class="job-card">
+          <div class="job-card-accent"></div>
+          <div class="job-body">
+          
+            <div class="job-top">
+  <div class="job-icon">
+    <i class="fa-solid fa-briefcase"></i>
+  </div>
+  <svg class="bookmark" viewBox="0 0 24 24">
+    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+  </svg>
+</div>
+          <h4>Mainframe IMS Systems DBA</h4>
+          <p class="job-org">TechNova Solutions</p>
+          <span class="badge">CONSULTANT</span>
+          <p class="job-role"><b>Role:</b> Mainframe IMS Systems DBA</p>
+          <div class="job-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>3 hrs/day</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>11 days ago</span>
+          </div>
+          <a href="#" class="job-more">View More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-card-accent"></div>
+          <div class="job-body">
+          <div class="job-top">
+            <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+            <svg class="bookmark" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+          </div>
+          <h4>Mainframe DB2 Systems DBA</h4>
+          <p class="job-org">TechNova Solutions</p>
+          <span class="badge">CONSULTANT</span>
+          <p class="job-role"><b>Role:</b> Mainframe DB2 Systems DBA</p>
+          <div class="job-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>3 hrs/day</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>16 days ago</span>
+          </div>
+          <a href="#" class="job-more">View More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-card-accent"></div>
+          <div class="job-body">
+          <div class="job-top">
+            <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8M21 7v6M15 15h6"/></svg></div>
+            <svg class="bookmark" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+          </div>
+          <h4>Freelance Product Sales Consultant US Market</h4>
+          <p class="job-org">SalesFlow Global</p>
+          <span class="badge">CONSULTANT</span>
+          <p class="job-role"><b>Role:</b> Freelance Product Sales Consultant US Market</p>
+          <div class="job-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>4 hrs/day</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>20 days ago</span>
+          </div>
+          <a href="#" class="job-more">View More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-card-accent"></div>
+          <div class="job-body">
+          <div class="job-top">
+            <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 21c0-3 2.7-5 6-5s6 2 6 5M14 21c0-2.5 2-4.3 4.5-4.3S23 18.5 23 21"/></svg></div>
+            <svg class="bookmark" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+          </div>
+          <h4>Freelance Sales Consultant Gig Workforce Solutions</h4>
+          <p class="job-org">WorkForce Hub</p>
+          <span class="badge">CONSULTANT</span>
+          <p class="job-role"><b>Role:</b> Freelance Sales Consultant Gig Workforce Solutions</p>
+          <div class="job-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>4 hrs/day</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>25 days ago</span>
+          </div>
+          <a href="#" class="job-more">View More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-card-accent"></div>
+          <div class="job-body">
+          <div class="job-top">
+            <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 12h18"/></svg></div>
+            <svg class="bookmark" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+          </div>
+          <h4>Freelance Product Sales Consultant</h4>
+          <p class="job-org">SalesFlow Global</p>
+          <span class="badge">CONSULTANT</span>
+          <p class="job-role"><b>Role:</b> Freelance Product Sales Consultant</p>
+          <div class="job-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>4 hrs/day</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>25 days ago</span>
+          </div>
+          <a href="#" class="job-more">View More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-card-accent"></div>
+          <div class="job-body">
+          <div class="job-top">
+            <div class="job-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12a10 10 0 0020 0 10 10 0 00-20 0z"/><path d="M12 2a10 10 0 010 20"/></svg></div>
+            <svg class="bookmark" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 011 1v17l-7-4-7 4V4a1 1 0 011-1z"/></svg>
+          </div>
+          <h4>Analytics Engineer</h4>
+          <p class="job-org">DataMinds Tech</p>
+          <span class="badge">CONSULTANT</span>
+          <p class="job-role"><b>Role:</b> Analytics Engineer</p>
+          <div class="job-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>3 hrs/day</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>a month ago</span>
+          </div>
+          <a href="#" class="job-more">View More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-all reveal">
+      <a href="#">View All Jobs
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- ================= VIDEOS SECTION ================= -->
+<!-- SECTION 3 — VIDEOS -->
+<section class="videos py-5">
+  <div class="wrap container">
+    
+    <!-- Section Title & Subtitle -->
+    <div class="videos-head text-center mb-4">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        Media Gallery
+      </span>
+      <h2 class="section-title">
+        Watch Our <span class="accent">Latest Videos</span>
+      </h2>
+      <p class="section-sub">
+        Discover tutorials, product walkthroughs, and success stories directly from our YouTube channel.
+      </p>
+    </div>
+
+    <!-- Video Carousel Track (cards are generated dynamically by the script at the bottom of the page, from the real YouTube video list) -->
+    <div class="carousel-wrap reveal position-relative">
+      <div class="video-track d-flex" id="videoTrack"></div>
+
+      <!-- Navigation Arrows -->
+      <button class="carousel-nav prev" id="videoPrev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button class="carousel-nav next" id="videoNext" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Dots Indicator (generated dynamically by the script at the bottom of the page) -->
+    <div class="dots" id="videoDots"></div>
+
+  </div>
+</section>
+
+<!-- ================= GAME CHANGING PLATFORM CTA ================= -->
+<section class="py-5" style="background:#ffffff;overflow:hidden;">
+  <div class="wrap">
+    <div class="position-relative p-4 p-md-5 rounded-5 overflow-hidden"
+         style="background:var(--purple);box-shadow:0 30px 60px rgba(123,125,252,.35);border:2px solid rgba(255,255,255,.15);">
+
+      <!-- Accent lighting -->
+      <div style="position:absolute;top:-120px;right:-60px;width:320px;height:320px;background:var(--yellow);opacity:.18;filter:blur(100px);border-radius:50%;pointer-events:none;"></div>
+      <div style="position:absolute;bottom:0;left:8%;width:220px;height:100%;opacity:.08;background-image:radial-gradient(#ffffff 2px,transparent 2px);background-size:18px 18px;pointer-events:none;"></div>
+
+      <div class="row align-items-center g-5 position-relative" style="z-index:3;">
+
+        <!-- Left content -->
+        <div class="col-xl-7 text-center text-xl-start">
+          <small class="d-block mb-2 fw-medium" style="font-size:14px;color:rgba(255,255,255,.9);letter-spacing:.2px;">
+            Your Expertise Can Take You Further.
+          </small>
+
+          <h2 class="fw-bold text-white lh-sm m-0 mb-4" style="font-size:clamp(1.7rem,4.2vw,2.6rem);letter-spacing:-0.5px;">
+            Game Changing Platform for <span style="color:var(--yellow);">Flexible Talent</span> with Global Opportunities
+          </h2>
+
+          <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-center justify-content-xl-start gap-2 mt-2">
+            <button id="gcp-toggle-fee" class="btn gcp-toggle-pill active" onclick="switchGcpPerk('fee','Zero Registration Fees','Keep 100% of what you earn. We charge absolutely no onboarding fees, enabling you to launch your consulting business instantly without financial friction.')">
+              <i class="fa-regular fa-circle-check me-2"></i> Zero Registration Fees
+            </button>
+            <button id="gcp-toggle-clients" class="btn gcp-toggle-pill" onclick="switchGcpPerk('clients','Access Premium Clients','Skip the cold outreach. Gain direct placement lines to industry leaders, high-growth startups, and specialized premium enterprise projects worldwide.')">
+              <i class="fa-regular fa-circle-check me-2"></i> Access Premium Clients
+            </button>
+            <button id="gcp-toggle-terms" class="btn gcp-toggle-pill" onclick="switchGcpPerk('terms','Work on Your Terms','Absolute schedule sovereignty. Decide your own availability, select projects that align with your career goals, and experience complete autonomy.')">
+              <i class="fa-regular fa-circle-check me-2"></i> Work on Your Terms
+            </button>
+          </div>
+        </div>
+
+        <!-- Right console card -->
+        <div class="col-xl-5 text-center text-xl-end">
+          <div class="p-4 rounded-4 text-center d-inline-block w-100 position-relative overflow-hidden"
+               style="max-width:440px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 45px rgba(0,0,0,.12);">
+
+            <div class="mb-4 text-start p-3 rounded-3" style="background:rgba(0,0,0,.12);min-height:110px;">
+              <h5 id="gcp-console-title" class="fw-bold mb-2" style="font-size:15px;color:var(--yellow);transition:opacity .2s ease;">Zero Registration Fees</h5>
+              <p id="gcp-console-body" class="small m-0 text-white-50" style="line-height:1.5;font-size:13px;transition:opacity .2s ease;">
+                Keep 100% of what you earn. We charge absolutely no onboarding fees, enabling you to launch your consulting business instantly without financial friction.
+              </p>
+            </div>
+
+            <a href="#" class="btn w-100 py-3 fw-bold text-dark border-0 rounded-3 d-flex align-items-center justify-content-center gcp-cta-btn"
+               style="background:var(--yellow);font-size:16px;font-weight:700;letter-spacing:.2px;transition:all .3s cubic-bezier(.16,1,.3,1);">
+              Register at Zero Fees <span class="ms-2" style="font-size:18px;line-height:1;">→</span>
+            </a>
+
+            <div class="small mt-3 text-center text-white-50" style="font-size:13px;">
+              Already have an account? <a href="#" class="fw-bold text-decoration-none ms-1 text-white" style="border-bottom:1.5px solid var(--yellow);padding-bottom:1px;">Log in</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gcp-toggle-pill{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  color:rgba(255,255,255,.85)!important;
+  padding:12px 20px!important;
+  border-radius:14px!important;
+  font-size:14px!important;
+  font-weight:500!important;
+  transition:all .25s cubic-bezier(.16,1,.3,1)!important;
+  text-align:left;
+}
+.gcp-toggle-pill i{color:rgba(255,255,255,.4);transition:color .25s ease;}
+.gcp-toggle-pill:hover{background:rgba(255,255,255,.15)!important;color:#fff!important;transform:translateY(-2px);}
+.gcp-toggle-pill.active{
+  background:#ffffff!important;
+  border-color:#ffffff!important;
+  color:var(--purple)!important;
+  font-weight:600!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+.gcp-toggle-pill.active i{color:var(--purple);}
+.gcp-cta-btn:hover{background:#ffe066!important;transform:translateY(-3px);box-shadow:0 12px 25px rgba(255,205,0,.3)!important;}
+.gcp-cta-btn:active{transform:translateY(-1px);}
+</style>
+
+<script>
+function switchGcpPerk(perkKey, headingText, bodyContent){
+  document.querySelectorAll('.gcp-toggle-pill').forEach(p=>p.classList.remove('active'));
+  const btn = document.getElementById('gcp-toggle-' + perkKey);
+  if(btn) btn.classList.add('active');
+
+  const title = document.getElementById('gcp-console-title');
+  const body = document.getElementById('gcp-console-body');
+  if(title && body){
+    title.style.opacity = '0';
+    body.style.opacity = '0';
+    setTimeout(()=>{
+      title.textContent = headingText;
+      body.textContent = bodyContent;
+      title.style.opacity = '1';
+      body.style.opacity = '1';
+    }, 150);
+  }
+}
+</script>
+
+<!-- ================= FOOTER ================= -->
+  <div class="foot-banner">
+    <div class="foot-banner-purple">
+    <div class="wrap">
+<section style="color: #ffffff;">
+  <div class="foot-cols">
+    <!-- Brand & Socials -->
+    <div>
+      <img class="foot-logo-img" src="https://res.cloudinary.com/dxcwpasvu/image/upload/v1779554573/flexwork_logo_nlilan.png" alt="FlexWork logo">
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      </div>
+    </div>
+
+    <!--Footer Links 1 -->
+    <div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Our Services</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blogs</a></li>
+      </ul>
+    </div>
+
+    <!--Footer Links 2 -->
+    <div>
+      <ul>
+        <li><a href="#">Find Remote Jobs</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter Input -->
+    <div>
+      <h5 style="text-transform: none; color: #ffffff;">Subscribe to our newsletter</h5>
+      <form class="news-form" onsubmit="return false;">
+        <input type="email" placeholder="Enter Your Email" required>
+        <button type="submit" aria-label="Subscribe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Address Section with Divider Above -->
+  <div style="margin: 32px 0 24px 0;">
+    <div style="border-top: 2px solid rgba(255, 255, 255, 0.3); margin-bottom: 24px; max-width: 550px; margin-left: auto; margin-right: auto;"></div>
+    
+    <div class="foot-address" style="display: flex; gap: 12px; align-items: flex-start; justify-content: center;">
+      <svg viewBox="0 0 24 24" fill="#ffffff" width="22" height="22" style="flex-shrink: 0; margin-top: 2px;">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+      </svg>
+      <address style="font-style: normal; text-align: left; line-height: 1.6; font-size: 14px; color: #ffffff;">
+        10th Floor, No:143,RMZ, Millenia Business Park II,<br>
+        Perungudi,<br>
+        Chennai, Tamil Nadu - 600096
+      </address>
+    </div>
+  </div>
+
+  <!-- Footer Bottom Bar -->
+  <div class="foot-bottom" style="display: flex; justify-content: space-between; align-items: center; color: #ffffff;">
+    <a href="#" style="color: #ffffff; text-decoration: none;">Terms & Conditions</a>
+    <div style="text-align: center; line-height: 1.5;">
+      <p style="margin: 0;">© 2025 Flexwork Information Technology Pvt Ltd. All rights reserved.</p>
+      <p style="margin: 0;">Made with <span style="color: #ff3b30;">❤️</span> in India</p>
+    </div>
+    <a href="#" style="color: #ffffff; text-decoration: none;">Privacy Policy</a>
+  </div>
+</section>
+    </div>
+    </div>
+  </div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-close" id="modalClose">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </div>
+    <iframe id="modalIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:.15});
+revealEls.forEach(el=>io.observe(el));
+document.querySelectorAll('.vision-grid .vcard').forEach((el,i)=>{ el.classList.add('reveal','d'+(i+1)); io.observe(el); });
+
+/* NEW: scroll-reveal for the added .fx-reveal elements (Hero → Who We Are section) */
+const fxIo = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('fx-in'); fxIo.unobserve(e.target); }
+  });
+},{threshold:.15});
+document.querySelectorAll('.fx-reveal').forEach(el=>fxIo.observe(el));
+
+const jobsTrack = document.getElementById('jobsTrack');
+const jobsPrev = document.getElementById('jobsPrev');
+const jobsNext = document.getElementById('jobsNext');
+function jobsScrollAmount(){
+  const card = jobsTrack.querySelector('.job-card');
+  return card ? card.getBoundingClientRect().width + 22 : 260;
+}
+jobsPrev.addEventListener('click', ()=> jobsTrack.scrollBy({left:-jobsScrollAmount()*2, behavior:'smooth'}));
+jobsNext.addEventListener('click', ()=> jobsTrack.scrollBy({left: jobsScrollAmount()*2, behavior:'smooth'}));
+
+const videos = [
+  { id:'4P-zdLXqo1U', title:'Are You Struggling To Keep Up With AI?' },
+  { id:'VS-We3GV9W4', title:'How To Turn 25 Yrs Of Work Experience Into Your Edge' },
+  { id:'YrmCLDzryhg', title:'Are You Looking For Remote Work? Fix Your CV First' },
+  { id:'iPbMALwU3I4', title:'The FlexWork Way: Freedom-First Careers' },
+  { id:'N1RBSR6UNr8', title:'How Clients Find Vetted Talent, Fast' },
+  { id:'jorq5hSiGXU', title:'From Full-Time To Freelance: Making The Leap' },
+];
+
+const videoTrack = document.getElementById('videoTrack');
+const videoDots = document.getElementById('videoDots');
+const videoPrev = document.getElementById('videoPrev');
+const videoNext = document.getElementById('videoNext');
+const FLEXWORK_LOGO = 'https://res.cloudinary.com/dxcwpasvu/image/upload/v1779554573/flexwork_logo_nlilan.png';
+
+function buildVideoCard(v){
+  const card = document.createElement('div');
+  card.className = 'video-card';
+  card.setAttribute('data-id', v.id);
+  card.innerHTML = `
+    <div class="video-channel">
+      <div class="video-channel-avatar"><img src="${FLEXWORK_LOGO}" alt="FlexWork"></div>
+      <div class="video-channel-text">
+        <div class="video-channel-title">${v.title}</div>
+        <div class="video-channel-name">FlexWork</div>
+      </div>
+    </div>
+    <div class="video-thumb">
+      <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy">
+      <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+    <div class="video-bottom">
+      <div class="video-icon-group">
+        <span class="video-icon-btn" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></span>
+        <span class="video-icon-btn" aria-label="Watch later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14.5"/></svg></span>
+      </div>
+      <span class="yt-watch-pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.8 3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.8zM9.6 15.5v-7l6.3 3.5-6.3 3.5z"/></svg>Watch on YouTube</span>
+    </div>
+  `;
+  card.addEventListener('click', ()=> openModal(v.id));
+  return card;
+}
+
+// Duplicate the video list so the track can loop seamlessly while auto-scrolling
+const loopedVideos = [...videos, ...videos, ...videos];
+loopedVideos.forEach(v => videoTrack.appendChild(buildVideoCard(v)));
+
+videos.forEach((v, i)=>{
+  const dot = document.createElement('span');
+  dot.className = 'dot' + (i===0 ? ' active' : '');
+  dot.addEventListener('click', ()=>{
+    stopAutoScroll();
+    const c = videoTrack.children[i];
+    videoTrack.scrollTo({left: c.offsetLeft - 4, behavior:'smooth'});
+    scheduleAutoScrollResume();
+  });
+  videoDots.appendChild(dot);
+});
+
+function videoScrollAmount(){
+  const card = videoTrack.querySelector('.video-card');
+  return card ? card.getBoundingClientRect().width + 20 : 320;
+}
+videoPrev.addEventListener('click', ()=>{
+  stopAutoScroll();
+  videoTrack.scrollBy({left:-videoScrollAmount(), behavior:'smooth'});
+  scheduleAutoScrollResume();
+});
+videoNext.addEventListener('click', ()=>{
+  stopAutoScroll();
+  videoTrack.scrollBy({left: videoScrollAmount(), behavior:'smooth'});
+  scheduleAutoScrollResume();
+});
+
+let dotTicking = false;
+videoTrack.addEventListener('scroll', ()=>{
+  if(dotTicking) return;
+  dotTicking = true;
+  requestAnimationFrame(()=>{
+    const cards = [...videoTrack.children];
+    const count = videos.length;
+    let closest = 0, min = Infinity;
+    cards.forEach((c,i)=>{
+      const d = Math.abs(c.offsetLeft - videoTrack.scrollLeft);
+      if(d < min){ min = d; closest = i; }
+    });
+    [...videoDots.children].forEach((d,i)=> d.classList.toggle('active', i === (closest % count)));
+    dotTicking = false;
+  });
+});
+
+/* ---------- Continuous auto-scroll (like the reference gallery) ---------- */
+let autoScrollRAF = null;
+let autoScrollPaused = false;
+let resumeTimer = null;
+const AUTO_SCROLL_SPEED = 0.6; // px per frame — slow, smooth drift
+
+function autoScrollStep(){
+  if(!autoScrollPaused){
+    videoTrack.scrollLeft += AUTO_SCROLL_SPEED;
+    // Once we've drifted past the first full set of cards, snap back
+    // by exactly one set's width so the loop is seamless.
+    const oneSetWidth = videoTrack.scrollWidth / 3;
+    if(videoTrack.scrollLeft >= oneSetWidth * 2){
+      videoTrack.scrollLeft -= oneSetWidth;
+    }
+  }
+  autoScrollRAF = requestAnimationFrame(autoScrollStep);
+}
+function startAutoScroll(){
+  if(autoScrollRAF) return;
+  // start partway into the middle copy so it can drift both directions safely
+  if(videoTrack.scrollLeft === 0){
+    videoTrack.scrollLeft = videoTrack.scrollWidth / 3;
+  }
+  autoScrollRAF = requestAnimationFrame(autoScrollStep);
+}
+function stopAutoScroll(){
+  autoScrollPaused = true;
+  clearTimeout(resumeTimer);
+}
+function scheduleAutoScrollResume(){
+  clearTimeout(resumeTimer);
+  resumeTimer = setTimeout(()=>{ autoScrollPaused = false; }, 2200);
+}
+
+videoTrack.addEventListener('mouseenter', ()=>{ autoScrollPaused = true; });
+videoTrack.addEventListener('mouseleave', ()=>{ clearTimeout(resumeTimer); autoScrollPaused = false; });
+videoTrack.addEventListener('touchstart', stopAutoScroll, {passive:true});
+videoTrack.addEventListener('touchend', scheduleAutoScrollResume, {passive:true});
+
+// Kick it off once the track has laid out and has real widths to measure
+requestAnimationFrame(()=> requestAnimationFrame(startAutoScroll));
+
+const modalOverlay = document.getElementById('modalOverlay');
+const modalIframe = document.getElementById('modalIframe');
+const modalClose = document.getElementById('modalClose');
+
+function openModal(id){
+  modalIframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+  modalOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  modalOverlay.classList.remove('open');
+  modalIframe.src = '';
+  document.body.style.overflow = '';
+}
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e)=>{ if(e.target === modalOverlay) closeModal(); });
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Select all bookmark elements
+  const bookmarks = document.querySelectorAll(".bookmark");
+
+  bookmarks.forEach((bm) => {
+    bm.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isActive = bm.classList.toggle("active");
+
+      // Trigger yellow paper burst when activated
+      if (isActive) {
+        const rect = bm.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        triggerYellowPapers(centerX, centerY);
+      }
+    });
+  });
+
+  function triggerYellowPapers(x, y) {
+    const paperCount = 20;
+
+    for (let i = 0; i < paperCount; i++) {
+      const paper = document.createElement("div");
+      paper.className = "yellow-paper";
+
+      // Set spawn position near click location
+      paper.style.left = `${x}px`;
+      paper.style.top = `${y}px`;
+
+      // Random trajectory calculations
+      const angle = Math.random() * Math.PI * 2;
+      const velocity = 40 + Math.random() * 80;
+      const vx = Math.cos(angle) * velocity;
+      const vy = Math.sin(angle) * velocity + 60; // slight downward bias
+      const rot = (Math.random() - 0.5) * 720;
+
+      paper.style.setProperty("--vx", `${vx}px`);
+      paper.style.setProperty("--vy", `${vy}px`);
+      paper.style.setProperty("--rot", `${rot}deg`);
+
+      document.body.appendChild(paper);
+
+      // Clean up DOM after animation completes
+      setTimeout(() => {
+        paper.remove();
+      }, 1200);
+    }
+  }
+});
+</script>
+</body>
+</html>
